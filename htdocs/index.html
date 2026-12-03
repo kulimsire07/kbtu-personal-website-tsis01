@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="meta.title">Eleonora Tursynkul — Information Systems Student at KBTU</title>
+  <meta name="description" data-i18n-attr="content:meta.description" content="Personal website of Eleonora Tursynkul, an Information Systems student at KBTU (Almaty): education, projects, still-life art and contact.">
+  <meta name="author" content="Eleonora Tursynkul">
+  <meta name="theme-color" content="#FAF8F5">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600;700&family=PT+Serif:wght@400;700&display=swap">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/i18n.js"></script>
+  <script type="module" src="js/nav.js"></script>
+  <script type="module" src="js/contact.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+  <div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation" data-i18n-attr="aria-label:nav.label">
+      <a class="nav__brand" href="#top" aria-label="Eleonora Tursynkul" data-i18n-attr="aria-label:hero.name">E<span aria-hidden="true">·</span>T</a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
+        <span class="nav__toggle-icon" aria-hidden="true"></span>
+        <span data-i18n="nav.menu">Menu</span>
+      </button>
+      <ul class="nav__menu" id="nav-menu">
+        <li><a href="#journey" data-i18n="nav.journey">Journey</a></li>
+        <li><a href="#education" data-i18n="nav.education">Education</a></li>
+        <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+        <li><a href="#achievements" data-i18n="nav.achievements">Achievements</a></li>
+        <li><a href="#creative" data-i18n="nav.creative">Creative</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+      <div class="lang" role="group" aria-label="Choose language" data-i18n-attr="aria-label:lang.group">
+        <button class="lang__btn" type="button" data-lang="kk" lang="kk" aria-label="Қазақша" aria-pressed="false">ҚАЗ</button>
+        <button class="lang__btn" type="button" data-lang="ru" lang="ru" aria-label="Русский" aria-pressed="false">РУС</button>
+        <button class="lang__btn" type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">ENG</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- HERO (FR-01) -->
+    <section class="hero container" id="top" aria-labelledby="hero-title">
+      <div class="hero__text">
+        <p class="eyebrow" data-i18n="hero.eyebrow">Almaty · Kazakhstan</p>
+        <h1 class="hero__title" id="hero-title" data-i18n="hero.name">Eleonora Tursynkul</h1>
+        <p class="hero__role" data-i18n="hero.role">Information Systems student at KBTU</p>
+        <p class="hero__intro" data-i18n="hero.intro">I study how information systems are designed, secured and used by real people. I care about clear data architecture and calm, user-centered interfaces. Outside of code, I draw still lifes, ride horses and write poetry.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#projects" data-i18n="hero.ctaProjects">View projects</a>
+          <a class="btn btn--ghost" href="#contact" data-i18n="hero.ctaContact">Get in touch</a>
+        </div>
+      </div>
+      <figure class="hero__portrait">
+        <img src="assets/profile.jpg" width="800" height="1000" alt="Portrait of Eleonora Tursynkul" data-i18n-attr="alt:hero.portraitAlt" fetchpriority="high" decoding="async">
+      </figure>
+    </section>
+
+    <!-- JOURNEY (FR-03) — interactive stepper -->
+    <section class="section" id="journey" aria-labelledby="journey-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="section__num" aria-hidden="true">01</p>
+          <h2 id="journey-title" data-i18n="journey.title">My journey</h2>
+          <p class="section__lead" data-i18n="journey.hint">Choose a stage, or use the ← → arrow keys.</p>
+        </header>
+
+        <div class="journey reveal" data-journey>
+          <div class="journey__track" role="tablist" aria-labelledby="journey-title">
+            <button class="journey__stop" type="button" role="tab" id="jtab-1" aria-controls="jpanel-1" aria-selected="true">
+              <span class="journey__dot" aria-hidden="true"></span>
+              <span class="journey__year" data-i18n="j1.year">Until 2022</span>
+              <span class="journey__place" data-i18n="j1.place">Atyrau</span>
+            </button>
+            <button class="journey__stop" type="button" role="tab" id="jtab-2" aria-controls="jpanel-2" aria-selected="false">
+              <span class="journey__dot" aria-hidden="true"></span>
+              <span class="journey__year" data-i18n="j2.year">2022–2024</span>
+              <span class="journey__place" data-i18n="j2.place">Astana</span>
+            </button>
+            <button class="journey__stop" type="button" role="tab" id="jtab-3" aria-controls="jpanel-3" aria-selected="false">
+              <span class="journey__dot" aria-hidden="true"></span>
+              <span class="journey__year" data-i18n="j3.year">2024 – present</span>
+              <span class="journey__place" data-i18n="j3.place">Almaty</span>
+            </button>
+            <button class="journey__stop" type="button" role="tab" id="jtab-4" aria-controls="jpanel-4" aria-selected="false">
+              <span class="journey__dot" aria-hidden="true"></span>
+              <span class="journey__year" data-i18n="j4.year">Next</span>
+              <span class="journey__place" data-i18n="j4.place">Master's</span>
+            </button>
+          </div>
+
+          <div class="journey__panels">
+            <article class="journey__panel" role="tabpanel" id="jpanel-1" aria-labelledby="jtab-1" tabindex="0">
+              <h3 data-i18n="j1.title">Gymnasium in Atyrau</h3>
+              <p data-i18n="j1.text">My hometown, where I studied at a gymnasium until 2022.</p>
+            </article>
+            <article class="journey__panel" role="tabpanel" id="jpanel-2" aria-labelledby="jtab-2" tabindex="0">
+              <h3 data-i18n="j2.title">Binom School named after Alikhan Bokeikhan</h3>
+              <p data-i18n="j2.text">In 2022 I moved to Astana and continued my studies at Binom School named after Alikhan Bokeikhan, graduating in 2024.</p>
+            </article>
+            <article class="journey__panel" role="tabpanel" id="jpanel-3" aria-labelledby="jtab-3" tabindex="0">
+              <h3 data-i18n="j3.title">KBTU — Information Systems</h3>
+              <p data-i18n="j3.text">I chose to stay in Kazakhstan and study Information Systems at Kazakh-British Technical University, where I work on team software projects focused on architecture, data and security.</p>
+            </article>
+            <article class="journey__panel" role="tabpanel" id="jpanel-4" aria-labelledby="jtab-4" tabindex="0">
+              <h3 data-i18n="j4.title">Master's degree</h3>
+              <p data-i18n="j4.text">After my Bachelor's, I plan to continue with a Master's degree in information systems and software architecture.</p>
+            </article>
+          </div>
+
+          <div class="journey__controls" hidden>
+            <button class="icon-btn" type="button" data-journey-prev aria-label="Previous stage" data-i18n-attr="aria-label:journey.prev"><span aria-hidden="true">←</span></button>
+            <p class="journey__counter" data-journey-counter aria-live="polite">Stage 1 of 4</p>
+            <button class="icon-btn" type="button" data-journey-next aria-label="Next stage" data-i18n-attr="aria-label:journey.next"><span aria-hidden="true">→</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDUCATION & SUBJECTS (FR-04, FR-05) -->
+    <section class="section section--alt" id="education" aria-labelledby="education-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="section__num" aria-hidden="true">02</p>
+          <h2 id="education-title" data-i18n="education.title">Education</h2>
+        </header>
+        <div class="grid grid--3">
+          <article class="card reveal">
+            <p class="card__label" data-i18n="edu.kbtu.label">University</p>
+            <h3 class="card__title" data-i18n="edu.kbtu.name">Kazakh-British Technical University (KBTU)</h3>
+            <p class="card__meta" data-i18n="edu.kbtu.detail">Bachelor's programme in Information Systems · Almaty · 2024 – present</p>
+          </article>
+          <article class="card reveal">
+            <p class="card__label" data-i18n="edu.school.label">High school</p>
+            <h3 class="card__title" data-i18n="edu.school.name">Binom School named after Alikhan Bokeikhan</h3>
+            <p class="card__meta" data-i18n="edu.school.detail">Astana · 2022–2024 · graduated</p>
+          </article>
+          <article class="card reveal">
+            <p class="card__label" data-i18n="edu.gym.label">Earlier school</p>
+            <h3 class="card__title" data-i18n="edu.gym.name">Gymnasium, Atyrau</h3>
+            <p class="card__meta" data-i18n="edu.gym.detail">Until 2022</p>
+          </article>
+        </div>
+
+        <h3 class="subhead reveal" id="subjects" data-i18n="subjects.title">Completed subjects</h3>
+        <ul class="grid grid--2 subjects" role="list">
+          <li class="card card--subject reveal">
+            <h4 data-i18n="sub1.name">Software Engineering</h4>
+            <p data-i18n="sub1.text">Requirements engineering, UML modelling, Agile planning, software testing and AI-assisted development workflows.</p>
+          </li>
+          <li class="card card--subject reveal">
+            <h4 data-i18n="sub2.name">Object-Oriented Programming &amp; Data Structures</h4>
+            <p data-i18n="sub2.text">Object-oriented design principles and the core data structures used to organise data efficiently.</p>
+          </li>
+          <li class="card card--subject reveal">
+            <h4 data-i18n="sub3.name">Databases &amp; Information Systems Design</h4>
+            <p data-i18n="sub3.text">Relational modelling, normalization, SQL and designing information systems around real business processes.</p>
+          </li>
+          <li class="card card--subject reveal">
+            <h4 data-i18n="sub4.name">Web Development</h4>
+            <p data-i18n="sub4.text">Building websites with semantic HTML5, CSS3 and JavaScript.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PROJECTS (FR-06) -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="section__num" aria-hidden="true">03</p>
+          <h2 id="projects-title" data-i18n="projects.title">Selected projects</h2>
+        </header>
+        <div class="grid grid--2">
+          <article class="card card--project reveal">
+            <p class="card__label" data-i18n="p1.tag">Team project · Full-stack</p>
+            <h3 class="card__title">Koktem Park Hotel</h3>
+            <p class="card__subtitle" data-i18n="p1.subtitle">Hotel Booking &amp; Management System</p>
+            <ul class="chips" aria-label="Technology stack" data-i18n-attr="aria-label:p1.stackLabel">
+              <li>Angular</li><li>TypeScript</li><li>Django REST Framework</li><li>PostgreSQL</li>
+            </ul>
+            <p class="card__role"><strong data-i18n="p.roleLabel">My role</strong> <span data-i18n="p1.role">Architecture &amp; Security / Data Architect</span></p>
+            <ul class="ticks">
+              <li data-i18n="p1.li1">Normalized the database to 3NF and designed the ERD in pgAdmin 4</li>
+              <li data-i18n="p1.li2">Verified role-based access control (RBAC) and the staffGuard route guard</li>
+              <li data-i18n="p1.li3">Prepared the .env.example template so that secrets stay out of the repository</li>
+            </ul>
+            <a class="link-arrow" href="https://github.com/A1uaa/Hotel-Booking-System" target="_blank" rel="noopener noreferrer">
+              <span data-i18n="p1.link">View on GitHub</span> <span class="sr-only" data-i18n="a11y.newTab">(opens in a new tab)</span><span aria-hidden="true">↗</span>
+            </a>
+          </article>
+          <article class="card card--project reveal">
+            <p class="card__label" data-i18n="p2.tag">Concept &amp; risk audit</p>
+            <h3 class="card__title">RentLook (RentEco)</h3>
+            <p class="card__subtitle" data-i18n="p2.subtitle">A clothing-sharing platform for Almaty with an AI stylist</p>
+            <ul class="chips" aria-label="Methods and standards" data-i18n-attr="aria-label:p2.stackLabel">
+              <li>Law No. 94-V</li><li>PCI DSS</li><li>ISO/IEC 27001</li><li>SOP</li>
+            </ul>
+            <p class="card__role"><strong data-i18n="p.roleLabel">My role</strong> <span data-i18n="p2.role">Product Manager, Business Analyst &amp; Lead Risk Owner</span></p>
+            <ul class="ticks">
+              <li data-i18n="p2.li1">Market analysis of clothing rental in Almaty</li>
+              <li data-i18n="p2.li2">A standard operating procedure (SOP) for resolving rental disputes</li>
+              <li data-i18n="p2.li3">A risk assessment aligned with Kazakhstan's Law No. 94-V on Personal Data and Their Protection, PCI DSS and ISO/IEC 27001</li>
+            </ul>
+            <p class="card__note" data-i18n="p2.note">Concept project — no public repository.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACHIEVEMENTS (FR-12) -->
+    <section class="section section--alt" id="achievements" aria-labelledby="achievements-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="section__num" aria-hidden="true">04</p>
+          <h2 id="achievements-title" data-i18n="achievements.title">Achievements &amp; milestones</h2>
+        </header>
+        <ul class="grid grid--2 achievements" role="list">
+          <li class="card achievement reveal">
+            <h3 class="card__title" data-i18n="a1.title">IELTS</h3>
+            <p data-i18n="a1.text">Passed the IELTS international English language exam.</p>
+          </li>
+          <li class="card achievement reveal">
+            <h3 class="card__title" data-i18n="a2.title">A grant from a university in Spain</h3>
+            <p data-i18n="a2.text">Admitted to the Architecture programme at CEU Cardenal Herrera University (Spain) with a grant. I chose to stay in Kazakhstan and study Information Systems at KBTU.</p>
+          </li>
+          <li class="card achievement reveal">
+            <h3 class="card__title" data-i18n="a3.title">Binom School graduate</h3>
+            <p data-i18n="a3.text">Graduated from Binom School named after Alikhan Bokeikhan, Astana, in 2024.</p>
+          </li>
+          <li class="card achievement reveal">
+            <h3 class="card__title" data-i18n="a4.title">Roles in team projects</h3>
+            <p data-i18n="a4.text">Data Architect on Koktem Park Hotel; Product Manager and Lead Risk Owner on RentLook.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- CREATIVE & HOBBIES (FR-07) -->
+    <section class="section" id="creative" aria-labelledby="creative-title">
+      <div class="container">
+        <header class="section__head reveal">
+          <p class="section__num" aria-hidden="true">05</p>
+          <h2 id="creative-title" data-i18n="creative.title">Creative life &amp; hobbies</h2>
+          <p class="section__lead" data-i18n="creative.intro">Outside of code, my time belongs to pencils, watercolours, horses and books.</p>
+        </header>
+
+        <div class="gallery">
+          <figure class="gallery__item reveal">
+            <button class="gallery__btn" type="button" data-lightbox>
+              <img src="assets/art1.jpg" width="800" height="1000" loading="lazy" decoding="async" alt="Pencil still-life drawing of a jar, apples and a spoon by Eleonora Tursynkul" data-i18n-attr="alt:art1.alt">
+            </button>
+            <figcaption data-i18n="art1.caption">Pencil: jar, apples and spoon</figcaption>
+          </figure>
+          <figure class="gallery__item reveal">
+            <button class="gallery__btn" type="button" data-lightbox>
+              <img src="assets/art2.jpg" width="800" height="1000" loading="lazy" decoding="async" alt="Watercolour still-life studies of a pumpkin, garlic, tomatoes and an apple by Eleonora Tursynkul" data-i18n-attr="alt:art2.alt">
+            </button>
+            <figcaption data-i18n="art2.caption">Watercolour: pumpkin, garlic, tomatoes, apple</figcaption>
+          </figure>
+          <figure class="gallery__item reveal">
+            <button class="gallery__btn" type="button" data-lightbox>
+              <img src="assets/horse.jpg" width="800" height="1000" loading="lazy" decoding="async" alt="Eleonora Tursynkul horseback riding" data-i18n-attr="alt:horse.alt">
+            </button>
+            <figcaption data-i18n="horse.caption">Horseback riding</figcaption>
+          </figure>
+        </div>
+
+        <div class="grid grid--2 hobbies">
+          <article class="card reveal">
+            <h3 class="card__title" data-i18n="art.title">Still-life drawing</h3>
+            <p data-i18n="art.text">Pencil and watercolour still lifes: the light, shape and texture of everyday objects.</p>
+          </article>
+          <article class="card reveal">
+            <h3 class="card__title" data-i18n="riding.title">Horseback riding</h3>
+            <p data-i18n="riding.text">My favourite active hobby and the best way to spend time outdoors.</p>
+          </article>
+          <article class="card reveal">
+            <h3 class="card__title" data-i18n="reading.title">Reading &amp; book collecting</h3>
+            <p data-i18n="reading.text">I love history and historical fiction, and I collect the books of Elif Shafak.</p>
+          </article>
+          <article class="card reveal">
+            <h3 class="card__title" data-i18n="writing.title">Poetry &amp; songwriting</h3>
+            <p data-i18n="writing.text">I write poems and compose songs.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FUTURE PLANS (FR-08) -->
+    <section class="section section--alt" id="plans" aria-labelledby="plans-title">
+      <div class="container container--narrow">
+        <header class="section__head reveal">
+          <p class="section__num" aria-hidden="true">06</p>
+          <h2 id="plans-title" data-i18n="plans.title">Future plans</h2>
+        </header>
+        <p class="lead-text reveal" data-i18n="plans.text1">My next goal is to complete my Bachelor's degree in Information Systems at KBTU.</p>
+        <p class="lead-text reveal" data-i18n="plans.text2">After that, I plan to pursue a Master's degree to deepen my expertise in information systems, software architecture and user-centered digital products.</p>
+      </div>
+    </section>
+
+    <!-- CONTACT (FR-09, FR-10) -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container contact">
+        <header class="section__head reveal">
+          <p class="section__num" aria-hidden="true">07</p>
+          <h2 id="contact-title" data-i18n="contact.title">Contact</h2>
+          <p class="section__lead" data-i18n="contact.intro">Have a question about my projects or an internship opportunity? Send me a message and it will go straight to my inbox.</p>
+        </header>
+
+        <div class="contact__grid">
+          <form class="form card reveal" id="contact-form" novalidate>
+            <div class="form__field">
+              <label for="cf-name" data-i18n="contact.name">Your name</label>
+              <input id="cf-name" name="name" type="text" autocomplete="name" maxlength="80" required aria-describedby="cf-name-error" placeholder="e.g. Aliya" data-i18n-attr="placeholder:contact.namePh">
+              <p class="form__error" id="cf-name-error"></p>
+            </div>
+            <div class="form__field">
+              <label for="cf-email" data-i18n="contact.email">Your email</label>
+              <input id="cf-email" name="email" type="email" autocomplete="email" maxlength="120" required aria-describedby="cf-email-error" placeholder="name@example.com">
+              <p class="form__error" id="cf-email-error"></p>
+            </div>
+            <div class="form__field">
+              <label for="cf-message" data-i18n="contact.message">Message</label>
+              <textarea id="cf-message" name="message" rows="5" maxlength="2000" required aria-describedby="cf-message-error" placeholder="Write your message…" data-i18n-attr="placeholder:contact.messagePh"></textarea>
+              <p class="form__error" id="cf-message-error"></p>
+            </div>
+            <!-- Honeypot: hidden from people, tempting for bots -->
+            <div class="form__hp" aria-hidden="true">
+              <label for="cf-botcheck">Do not fill this in</label>
+              <input id="cf-botcheck" name="botcheck" type="checkbox" tabindex="-1" autocomplete="off">
+            </div>
+            <button class="btn btn--primary form__submit" type="submit" data-i18n="contact.send">Send message</button>
+            <p class="form__status" id="cf-status" role="status" aria-live="polite"></p>
+            <div class="form__fallback" id="cf-fallback" hidden>
+              <p data-i18n="contact.fallbackTitle">Other ways to reach me:</p>
+              <p>
+                <a href="https://www.linkedin.com/in/eleonora-tursynkul-9481743a9" target="_blank" rel="noopener noreferrer">LinkedIn <span class="sr-only" data-i18n="a11y.newTab">(opens in a new tab)</span></a>
+                ·
+                <a href="https://github.com/kulimsire07" target="_blank" rel="noopener noreferrer">GitHub <span class="sr-only" data-i18n="a11y.newTab">(opens in a new tab)</span></a>
+              </p>
+            </div>
+          </form>
+
+          <aside class="contact__links reveal" aria-labelledby="links-title">
+            <h3 id="links-title" class="card__title" data-i18n="contact.linksTitle">Professional profiles</h3>
+            <ul class="profile-links">
+              <li>
+                <a href="https://github.com/kulimsire07" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
+                  <span>github.com/kulimsire07</span>
+                  <span class="sr-only" data-i18n="a11y.newTab">(opens in a new tab)</span>
+                </a>
+              </li>
+              <li>
+                <a href="https://www.linkedin.com/in/eleonora-tursynkul-9481743a9" target="_blank" rel="noopener noreferrer">
+                  <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"/></svg>
+                  <span>LinkedIn</span>
+                  <span class="sr-only" data-i18n="a11y.newTab">(opens in a new tab)</span>
+                </a>
+              </li>
+            </ul>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__grid">
+      <section id="privacy" aria-labelledby="privacy-title">
+        <h2 class="footer__title" id="privacy-title" data-i18n="footer.privacyTitle">Privacy</h2>
+        <p data-i18n="footer.privacy">This website sets no cookies of its own and uses no analytics (the free hosting provider may set a technical security cookie). Messages sent through the form are delivered by Web3Forms only to my inbox and are not stored on this website. Only your language choice is saved in your browser.</p>
+      </section>
+      <div class="footer__meta">
+        <p data-i18n="footer.rights">© 2026 Eleonora Tursynkul</p>
+        <p data-i18n="footer.built">Prototyped in Bolt.new, then refined with AI assistance and reviewed by hand.</p>
+        <p><a href="https://github.com/kulimsire07/kbtu-personal-website-tsis01" target="_blank" rel="noopener noreferrer"><span data-i18n="footer.source">Source code on GitHub</span> <span class="sr-only" data-i18n="a11y.newTab">(opens in a new tab)</span></a></p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX (US-04, AC-05) -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Image viewer" data-i18n-attr="aria-label:lightbox.label" hidden>
+    <button class="lightbox__close" type="button" aria-label="Close image" data-i18n-attr="aria-label:lightbox.close"><span aria-hidden="true">×</span></button>
+    <figure class="lightbox__stage">
+      <img class="lightbox__img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="">
+      <figcaption class="lightbox__caption"></figcaption>
+    </figure>
+  </div>
+</body>
+</html>
