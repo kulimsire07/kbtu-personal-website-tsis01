@@ -1,0 +1,26 @@
+flowchart LR
+    subgraph Browser["Visitor's browser"]
+        HTML["index.html<br/>semantic sections + data-i18n keys"]
+        CSS["css/styles.css<br/>design tokens, responsive"]
+        I18N["js/i18n.js<br/>language engine"]
+        NAV["js/nav.js<br/>menu, progress, reveal, lightbox"]
+        CONTACT["js/contact.js<br/>validation + fetch"]
+        LS[("localStorage<br/>key: lang")]
+    end
+    subgraph Host["InfinityFree htdocs (HTTPS)"]
+        LOC["locales/kk.json · ru.json · en.json"]
+        ASSETS["assets/*.jpg"]
+        HT[".htaccess<br/>301 to HTTPS + headers"]
+    end
+    W3F[["Web3Forms API"]]
+    GF[["Google Fonts"]]
+    HTML --> CSS
+    HTML --> I18N
+    HTML --> NAV
+    HTML --> CONTACT
+    I18N --> LOC
+    I18N <--> LS
+    HTML --> ASSETS
+    CONTACT --> W3F
+    CSS --> GF
+    HT -. protects .-> HTML

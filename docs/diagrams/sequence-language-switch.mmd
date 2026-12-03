@@ -1,0 +1,21 @@
+sequenceDiagram
+    autonumber
+    actor V as Visitor
+    participant N as nav (Language switcher)
+    participant I as i18n.js
+    participant L as locales/kk.json
+    participant S as localStorage
+    participant D as DOM / History API
+    V->>N: Click "ҚАЗ"
+    N->>I: setLanguage("kk")
+    alt dictionary already cached
+        I->>I: read from memory cache
+    else not cached
+        I->>L: fetch("locales/kk.json")
+        L-->>I: JSON dictionary
+    end
+    I->>D: textContent for every [data-i18n]
+    I->>D: update html lang, title, meta description, alt
+    I->>S: setItem("lang", "kk")
+    I->>D: history.replaceState("?lang=kk") — no reload
+    D-->>V: Page in Kazakh at the same scroll position

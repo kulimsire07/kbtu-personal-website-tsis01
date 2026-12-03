@@ -1,0 +1,21 @@
+sequenceDiagram
+    autonumber
+    actor V as Visitor
+    participant F as contact.js
+    participant W as Web3Forms API
+    participant O as Owner inbox
+    V->>F: Submit (name, email, message)
+    F->>F: Validate fields + honeypot "botcheck"
+    alt invalid input or bot
+        F-->>V: Localized error in aria-live region
+    else valid
+        F->>W: POST https://api.web3forms.com/submit (JSON)
+        alt success
+            W->>O: Deliver email
+            W-->>F: 200 {success: true}
+            F-->>V: Localized success message, form reset
+        else network / API error
+            W-->>F: error / no response
+            F-->>V: Localized error + LinkedIn / GitHub fallback
+        end
+    end
