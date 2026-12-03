@@ -1,0 +1,147 @@
+{
+  "meta": {
+    "title": "Eleonora Tursynkul — KBTU Information Systems student",
+    "description": "Personal website of Eleonora Tursynkul, Information Systems student at KBTU, Almaty: projects, education and creative work."
+  },
+  "a11y": {
+    "skip": "Skip to content"
+  },
+  "nav": {
+    "brand": "ET",
+    "journey": "Journey",
+    "education": "Education",
+    "subjects": "Subjects",
+    "projects": "Projects",
+    "hobbies": "Creative",
+    "contact": "Contact"
+  },
+  "lang": {
+    "names": { "kk": "Kazakh", "ru": "Russian", "en": "English" }
+  },
+  "hero": {
+    "eyebrow": "Almaty, Kazakhstan",
+    "name": "Eleonora Tursynkul",
+    "role": "Information Systems student at KBTU, Almaty",
+    "intro": "An Information Systems student who connects software architecture and user-centered design with a fine-art eye.",
+    "viewProjects": "View projects",
+    "contact": "Contact",
+    "portraitAlt": "Portrait of Eleonora Tursynkul"
+  },
+  "journey": {
+    "title": "Journey",
+    "s1": {
+      "title": "Atyrau — gymnasium",
+      "text": "School years in Atyrau, where a love for drawing first appeared."
+    },
+    "s2": {
+      "title": "Astana — Binom School",
+      "text": "Binom School named after Alikhan Bokeikhan, Astana. Graduated in 2024."
+    },
+    "s3": {
+      "title": "Almaty — KBTU",
+      "text": "Information Systems at the Kazakh-British Technical University."
+    },
+    "s4": {
+      "title": "Master's degree",
+      "text": "The next step after the Bachelor's."
+    }
+  },
+  "education": {
+    "title": "Education",
+    "kbtu": {
+      "name": "Kazakh-British Technical University (KBTU)",
+      "meta": "Almaty · 2024–present",
+      "text": "Bachelor's degree, major in Information Systems."
+    },
+    "binom": {
+      "name": "Binom School named after Alikhan Bokeikhan",
+      "meta": "Astana · 2022–2024",
+      "text": "Secondary education, graduated in 2024."
+    }
+  },
+  "subjects": {
+    "title": "Completed subjects",
+    "s1": {
+      "title": "Software Engineering",
+      "text": "Requirements, UML, Agile, testing and AI-assisted workflows."
+    },
+    "s2": {
+      "title": "Object-Oriented Programming & Data Structures",
+      "text": "Classes, inheritance, and core data structures and algorithms."
+    },
+    "s3": {
+      "title": "Databases & Information Systems Design",
+      "text": "Relational modelling, normalization and SQL practice."
+    },
+    "s4": {
+      "title": "Web Development",
+      "text": "HTML5, CSS3 and JavaScript — this site is one of the results."
+    }
+  },
+  "projects": {
+    "title": "Projects",
+    "roleLabel": "My role:",
+    "githubLink": "View on GitHub",
+    "conceptNote": "No public link — this was a concept project.",
+    "hotel": {
+      "title": "Koktem Park Hotel — Hotel Booking & Management System",
+      "stack": "Angular · TypeScript · Django REST Framework · PostgreSQL",
+      "text": "Team full-stack project.",
+      "role": "Architecture & Security / Data Architect — 3NF database normalization, ERD in pgAdmin 4, RBAC / staffGuard security verification, .env.example template."
+    },
+    "rentlook": {
+      "title": "RentLook (RentEco) — clothing-sharing platform concept",
+      "stack": "Concept · Cybersecurity · Risk audit",
+      "text": "Concept and cybersecurity / risk audit for a clothing-sharing platform in Almaty with an AI stylist.",
+      "role": "Product Manager, Business Analyst & Lead Risk Owner — market analysis, SOP dispute workflow, risk assessment aligned with Kazakhstan Law No. 94-V (personal data), PCI DSS and ISO/IEC 27001."
+    }
+  },
+  "hobbies": {
+    "title": "Creative & hobbies",
+    "art1": {
+      "alt": "Pencil still life: jar, apples, spoon",
+      "caption": "Pencil still life: jar, apples, spoon"
+    },
+    "art2": {
+      "alt": "Watercolour still-life studies: pumpkin, garlic, tomatoes, apple",
+      "caption": "Watercolour still-life studies: pumpkin, garlic, tomatoes, apple"
+    },
+    "horse": {
+      "alt": "Me horseback riding",
+      "caption": "Horseback riding"
+    },
+    "reading": "Reading history and historical fiction; collecting Elif Shafak's books.",
+    "writing": "Writing poetry and composing songs."
+  },
+  "future": {
+    "title": "Future plans",
+    "text": "Complete the Bachelor's in Information Systems at KBTU, then a Master's degree to deepen expertise in information systems, software architecture and user-centered digital products."
+  },
+  "contact": {
+    "title": "Contact",
+    "name": { "label": "Name", "placeholder": "Your name" },
+    "email": { "label": "Email", "placeholder": "you@example.com" },
+    "message": { "label": "Message", "placeholder": "Your message" },
+    "submit": "Send message",
+    "sending": "Sending…",
+    "success": "Thank you! Your message has been sent.",
+    "fallback": {
+      "text": "The form could not be sent. You can also reach me here:"
+    },
+    "errors": {
+      "nameRequired": "Please enter your name.",
+      "emailRequired": "Please enter your email.",
+      "emailInvalid": "Please enter a valid email address.",
+      "messageRequired": "Please write a message.",
+      "network": "The message could not be sent — check your connection and try again, or reach me via the links below."
+    }
+  },
+  "footer": {
+    "github": "GitHub",
+    "linkedin": "LinkedIn",
+    "privacy": "This site uses no cookies or analytics. Messages sent through the form are delivered by Web3Forms only to my inbox and are not stored on this site. Only your language choice is saved in your browser."
+  },
+  "lightbox": {
+    "close": "Close"
+  }
+}

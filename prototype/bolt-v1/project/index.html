@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Personal website of Eleonora Tursynkul — Information Systems student at KBTU, Almaty.">
+  <title>Eleonora Tursynkul — Information Systems student at KBTU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/nav.js"></script>
+  <script type="module" src="js/contact.js"></script>
+  <meta property="og:image" content="https://bolt.new/static/og_default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+</head>
+<body>
+  <div class="progress-bar" aria-hidden="true"><div id="progress-fill"></div></div>
+  <a class="skip-link" href="#main" data-i18n="a11y.skip">Skip to content</a>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Main">
+      <a class="nav__brand" href="#hero" data-i18n="nav.brand">ET</a>
+
+      <button class="nav__toggle" id="nav-toggle" aria-expanded="false" aria-controls="nav-links" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <ul class="nav__links" id="nav-links">
+        <li><a href="#journey" data-i18n="nav.journey">Journey</a></li>
+        <li><a href="#education" data-i18n="nav.education">Education</a></li>
+        <li><a href="#subjects" data-i18n="nav.subjects">Subjects</a></li>
+        <li><a href="#projects" data-i18n="nav.projects">Projects</a></li>
+        <li><a href="#hobbies" data-i18n="nav.hobbies">Creative</a></li>
+        <li><a href="#contact" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-switch__btn" data-lang="kk" data-i18n-aria-label="lang.names.kk" aria-label="Kazakh">ҚАЗ</button>
+        <button class="lang-switch__btn" data-lang="ru" data-i18n-aria-label="lang.names.ru" aria-label="Russian">РУС</button>
+        <button class="lang-switch__btn" data-lang="en" data-i18n-aria-label="lang.names.en" aria-label="English">ENG</button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- 1. Hero -->
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero__text reveal">
+        <p class="hero__eyebrow" data-i18n="hero.eyebrow">Almaty, Kazakhstan</p>
+        <h1 id="hero-title" data-i18n="hero.name">Eleonora Tursynkul</h1>
+        <p class="hero__role" data-i18n="hero.role">Information Systems student at KBTU, Almaty</p>
+        <p class="hero__intro" data-i18n="hero.intro">An Information Systems student who connects software architecture and user-centered design with a fine-art eye.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#projects" data-i18n="hero.viewProjects">View projects</a>
+          <a class="btn btn--ghost" href="#contact" data-i18n="hero.contact">Contact</a>
+        </div>
+      </div>
+      <figure class="hero__portrait reveal">
+        <img src="./assets/profile.jpg" alt="Portrait of Eleonora Tursynkul" width="480" height="600" data-i18n-attr-alt="hero.portraitAlt" loading="eager">
+      </figure>
+    </section>
+
+    <!-- 2. Journey timeline -->
+    <section class="section" id="journey" aria-labelledby="journey-title">
+      <h2 class="section__title reveal" id="journey-title" data-i18n="journey.title">Journey</h2>
+      <ol class="timeline">
+        <li class="timeline__item reveal">
+          <span class="timeline__dot" aria-hidden="true"></span>
+          <div class="timeline__card">
+            <p class="timeline__years">— 2022</p>
+            <h3 data-i18n="journey.s1.title">Atyrau — gymnasium</h3>
+            <p data-i18n="journey.s1.text">School years in Atyrau, where a love for drawing first appeared.</p>
+          </div>
+        </li>
+        <li class="timeline__item reveal">
+          <span class="timeline__dot" aria-hidden="true"></span>
+          <div class="timeline__card">
+            <p class="timeline__years">2022–2024</p>
+            <h3 data-i18n="journey.s2.title">Astana — Binom School</h3>
+            <p data-i18n="journey.s2.text">Binom School named after Alikhan Bokeikhan, Astana. Graduated in 2024.</p>
+          </div>
+        </li>
+        <li class="timeline__item reveal">
+          <span class="timeline__dot" aria-hidden="true"></span>
+          <div class="timeline__card">
+            <p class="timeline__years">2024–present</p>
+            <h3 data-i18n="journey.s3.title">Almaty — KBTU</h3>
+            <p data-i18n="journey.s3.text">Information Systems at the Kazakh-British Technical University.</p>
+          </div>
+        </li>
+        <li class="timeline__item reveal">
+          <span class="timeline__dot" aria-hidden="true"></span>
+          <div class="timeline__card">
+            <p class="timeline__years">Next</p>
+            <h3 data-i18n="journey.s4.title">Master's degree</h3>
+            <p data-i18n="journey.s4.text">The next step after the Bachelor's.</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- 3. Education -->
+    <section class="section" id="education" aria-labelledby="education-title">
+      <h2 class="section__title reveal" id="education-title" data-i18n="education.title">Education</h2>
+      <div class="cards">
+        <article class="card reveal">
+          <h3 data-i18n="education.kbtu.name">Kazakh-British Technical University (KBTU)</h3>
+          <p class="card__muted" data-i18n="education.kbtu.meta">Almaty · 2024–present</p>
+          <p data-i18n="education.kbtu.text">Bachelor's degree, major in Information Systems.</p>
+        </article>
+        <article class="card reveal">
+          <h3 data-i18n="education.binom.name">Binom School named after Alikhan Bokeikhan</h3>
+          <p class="card__muted" data-i18n="education.binom.meta">Astana · 2022–2024</p>
+          <p data-i18n="education.binom.text">Secondary education, graduated in 2024.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. Completed subjects -->
+    <section class="section" id="subjects" aria-labelledby="subjects-title">
+      <h2 class="section__title reveal" id="subjects-title" data-i18n="subjects.title">Completed subjects</h2>
+      <ul class="subjects">
+        <li class="subject reveal">
+          <h3 data-i18n="subjects.s1.title">Software Engineering</h3>
+          <p data-i18n="subjects.s1.text">Requirements, UML, Agile, testing and AI-assisted workflows.</p>
+        </li>
+        <li class="subject reveal">
+          <h3 data-i18n="subjects.s2.title">Object-Oriented Programming &amp; Data Structures</h3>
+          <p data-i18n="subjects.s2.text">Classes, inheritance, and core data structures and algorithms.</p>
+        </li>
+        <li class="subject reveal">
+          <h3 data-i18n="subjects.s3.title">Databases &amp; Information Systems Design</h3>
+          <p data-i18n="subjects.s3.text">Relational modelling, normalization and SQL practice.</p>
+        </li>
+        <li class="subject reveal">
+          <h3 data-i18n="subjects.s4.title">Web Development</h3>
+          <p data-i18n="subjects.s4.text">HTML5, CSS3 and JavaScript — this site is one of the results.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- 5. Projects -->
+    <section class="section" id="projects" aria-labelledby="projects-title">
+      <h2 class="section__title reveal" id="projects-title" data-i18n="projects.title">Projects</h2>
+      <div class="cards">
+        <article class="card card--project reveal">
+          <h3 data-i18n="projects.hotel.title">Koktem Park Hotel — Hotel Booking &amp; Management System</h3>
+          <p class="card__muted" data-i18n="projects.hotel.stack">Angular · TypeScript · Django REST Framework · PostgreSQL</p>
+          <p data-i18n="projects.hotel.text">Team full-stack project.</p>
+          <p class="card__role"><strong data-i18n="projects.roleLabel">My role:</strong> <span data-i18n="projects.hotel.role">Architecture &amp; Security / Data Architect — 3NF database normalization, ERD in pgAdmin 4, RBAC / staffGuard security verification, .env.example template.</span></p>
+          <a class="btn btn--ghost" href="https://github.com/A1uaa/Hotel-Booking-System" target="_blank" rel="noopener noreferrer" data-i18n="projects.githubLink">View on GitHub</a>
+        </article>
+        <article class="card card--project reveal">
+          <h3 data-i18n="projects.rentlook.title">RentLook (RentEco) — clothing-sharing platform concept</h3>
+          <p class="card__muted" data-i18n="projects.rentlook.stack">Concept · Cybersecurity · Risk audit</p>
+          <p data-i18n="projects.rentlook.text">Concept and cybersecurity / risk audit for a clothing-sharing platform in Almaty with an AI stylist.</p>
+          <p class="card__role"><strong data-i18n="projects.roleLabel">My role:</strong> <span data-i18n="projects.rentlook.role">Product Manager, Business Analyst &amp; Lead Risk Owner — market analysis, SOP dispute workflow, risk assessment aligned with Kazakhstan Law No. 94-V (personal data), PCI DSS and ISO/IEC 27001.</span></p>
+          <p class="card__muted" data-i18n="projects.conceptNote">No public link — this was a concept project.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 6. Creative & Hobbies -->
+    <section class="section" id="hobbies" aria-labelledby="hobbies-title">
+      <h2 class="section__title reveal" id="hobbies-title" data-i18n="hobbies.title">Creative &amp; hobbies</h2>
+      <div class="gallery" id="gallery">
+        <button class="gallery__item reveal" data-full="./assets/art1.jpg" data-caption-key="hobbies.art1.caption">
+          <img src="./assets/art1.jpg" alt="Pencil still life: jar, apples, spoon" width="600" height="450" data-i18n-attr-alt="hobbies.art1.alt" loading="lazy">
+        </button>
+        <button class="gallery__item reveal" data-full="./assets/art2.jpg" data-caption-key="hobbies.art2.caption">
+          <img src="./assets/art2.jpg" alt="Watercolour still-life studies: pumpkin, garlic, tomatoes, apple" width="600" height="450" data-i18n-attr-alt="hobbies.art2.alt" loading="lazy">
+        </button>
+        <button class="gallery__item reveal" data-full="./assets/horse.jpg" data-caption-key="hobbies.horse.caption">
+          <img src="./assets/horse.jpg" alt="Me horseback riding" width="600" height="450" data-i18n-attr-alt="hobbies.horse.alt" loading="lazy">
+        </button>
+      </div>
+      <ul class="hobby-list">
+        <li class="reveal" data-i18n="hobbies.reading">Reading history and historical fiction; collecting Elif Shafak's books.</li>
+        <li class="reveal" data-i18n="hobbies.writing">Writing poetry and composing songs.</li>
+      </ul>
+    </section>
+
+    <!-- 7. Future plans -->
+    <section class="section" id="future" aria-labelledby="future-title">
+      <h2 class="section__title reveal" id="future-title" data-i18n="future.title">Future plans</h2>
+      <p class="future__text reveal" data-i18n="future.text">Complete the Bachelor's in Information Systems at KBTU, then a Master's degree to deepen expertise in information systems, software architecture and user-centered digital products.</p>
+    </section>
+
+    <!-- 8. Contact -->
+    <section class="section section--contact" id="contact" aria-labelledby="contact-title">
+      <h2 class="section__title reveal" id="contact-title" data-i18n="contact.title">Contact</h2>
+      <form class="contact-form reveal" id="contact-form" novalidate>
+        <div class="field">
+          <label for="name" data-i18n="contact.name.label">Name</label>
+          <input type="text" id="name" name="name" autocomplete="name" placeholder="Your name" data-i18n-attr-placeholder="contact.name.placeholder" required>
+          <p class="field__error" id="name-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="email" data-i18n="contact.email.label">Email</label>
+          <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com" data-i18n-attr-placeholder="contact.email.placeholder" required>
+          <p class="field__error" id="email-error" hidden></p>
+        </div>
+        <div class="field">
+          <label for="message" data-i18n="contact.message.label">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Your message" data-i18n-attr-placeholder="contact.message.placeholder" required></textarea>
+          <p class="field__error" id="message-error" hidden></p>
+        </div>
+        <p class="honeypot" aria-hidden="true">
+          <label for="botcheck">Do not fill this field</label>
+          <input type="checkbox" id="botcheck" name="botcheck" tabindex="-1" autocomplete="off">
+        </p>
+        <button class="btn btn--primary" type="submit" id="contact-submit" data-i18n="contact.submit">Send message</button>
+      </form>
+      <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+      <div class="contact-fallback" id="contact-fallback" hidden>
+        <p data-i18n="contact.fallback.text">The form could not be sent. You can also reach me here:</p>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/eleonora-tursynkul-9481743a9" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a href="https://github.com/kulimsire07" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- 9. Footer -->
+  <footer class="site-footer">
+    <div class="footer__links">
+      <a href="https://github.com/kulimsire07" target="_blank" rel="noopener noreferrer" data-i18n="footer.github">GitHub</a>
+      <a href="https://www.linkedin.com/in/eleonora-tursynkul-9481743a9" target="_blank" rel="noopener noreferrer" data-i18n="footer.linkedin">LinkedIn</a>
+    </div>
+    <p class="footer__privacy" data-i18n="footer.privacy">This site uses no cookies or analytics. Messages sent through the form are delivered by Web3Forms only to my inbox and are not stored on this site. Only your language choice is saved in your browser.</p>
+    <p class="footer__copy">&copy; 2026 Eleonora Tursynkul</p>
+  </footer>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" hidden>
+    <div class="lightbox__backdrop" data-close-lightbox></div>
+    <div class="lightbox__dialog" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+      <button class="lightbox__close" id="lightbox-close" aria-label="Close" data-i18n-aria-label="lightbox.close">&times;</button>
+      <img id="lightbox-img" src="" alt="">
+      <p id="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script type="module" src="js/i18n.js"></script>
+</body>
+</html>
