@@ -117,3 +117,14 @@ Single-page static website (anchored sections), three languages (KK/RU/EN), cont
 - **Iteration 2 — Quality (Dec 4–5):** PBI-06…PBI-09, PBI-11. Goal: tested, reviewed, accessible.
 - **Iteration 3 — Launch (Dec 5–6):** PBI-10, PBI-12. Goal: public HTTPS release and evidence.
 Changes after each teacher checkpoint are recorded in `docs/04-checkpoints-log.md`.
+
+## 12. Change log (requirements evolution)
+| Version | Date | Change | Reason |
+|---|---|---|---|
+| 0.1 | 2026-12-03 | Baseline (FR-01…FR-11, NFR-01…NFR-09, US-01…US-08, AC-01…AC-12) | Written before code generation |
+| 0.2 | 2026-12-04 | **FR-12 added:** Achievements & milestones section (IELTS; admission with a grant to the Architecture programme at CEU Cardenal Herrera University, Spain; Binom School graduation; project roles). | Required content "achievements" was missing; facts collected from the author after Iteration 1 review |
+| 0.2 | 2026-12-04 | **FR-03 changed:** the Journey timeline becomes an interactive stepper (ARIA tabs). **US-09 / AC-13 added.** | Bolt v1 produced a static list (defect D-03) |
+| 0.2 | 2026-12-04 | **NFR-04 clarified:** photo metadata (EXIF / GPS location) is removed before publishing. | Privacy review of the real photo files |
+
+**US-09** As a visitor, I want to explore my journey stage by stage, so that the story is easy to follow.
+- **AC-13** Given the Journey section, When I click a stage or press → / ← / Home / End on a focused stage, Then that stage becomes selected (`aria-selected="true"`), only its panel is shown, the progress line and the "Stage n of 4" counter update, And on a 375 px screen the stepper is shown vertically.

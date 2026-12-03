@@ -5,7 +5,7 @@
 |---|---|---|---|---|---|---|
 | Name, intro, journey, education, subjects, projects, plans | ✓ | ✓ | ✓ | Written by the author; AI-assisted drafting, manually reviewed | Eleonora Tursynkul | Own work |
 | Navigation labels, buttons, form validation messages, page metadata | ✓ | ✓ | ✓ | `locales/*.json` | Eleonora Tursynkul | Own work |
-| `assets/profile.jpg` — graduation portrait | alt ✓ | alt ✓ | alt ✓ | Personal photo | Eleonora (subject); photographer: ________ | Only the author appears; publication approved by the author |
+| `assets/profile.jpg` — graduation portrait | alt ✓ | alt ✓ | alt ✓ | Personal photo | Eleonora (subject); photographer: a classmate (consent given for portfolio publication) | Only the author appears; publication approved by the author |
 | `assets/art1.jpg` — pencil still life (jar, apples, spoon) | alt ✓ | alt ✓ | alt ✓ | Original artwork | Eleonora Tursynkul | Own work |
 | `assets/art2.jpg` — watercolour still-life studies | alt ✓ | alt ✓ | alt ✓ | Original artwork | Eleonora Tursynkul | Own work |
 | `assets/horse.jpg` — horseback riding | alt ✓ | alt ✓ | alt ✓ | Personal photo | Eleonora (subject) | No third parties visible |
@@ -39,3 +39,8 @@
 
 ## 4. Contact method
 Web3Forms contact form (name, email, message) plus LinkedIn and GitHub links. The visitor's data goes only to Web3Forms for delivery to the owner's inbox; nothing is stored on the website.
+
+## 5. Update v0.2 (2026-12-04)
+- Portrait `profile.jpg` was taken by a classmate, who agreed to its publication in this portfolio.
+- All photos were re-encoded before publishing, which removed EXIF metadata (camera data and GPS location). Originals are kept offline, outside the repository.
+- Achievements published: IELTS passed (no score shown), admission with a grant to the Architecture programme at CEU Cardenal Herrera University (Spain). Both are public; no documents or certificates are published.
