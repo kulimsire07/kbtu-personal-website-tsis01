@@ -35,7 +35,7 @@ Alternative: `npx --yes serve -l 8080 htdocs`
 
 ## Tests
 
-    node --test tests/
+    node --test tests/site-checks.test.mjs
 
 ## Deploy
 Upload the **contents** of `htdocs/` (including the hidden `.htaccess`) to InfinityFree → File Manager → `htdocs/`.

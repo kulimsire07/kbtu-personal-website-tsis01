@@ -51,7 +51,7 @@ button, input, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 a { color: var(--accent); text-underline-offset: 3px; }
 a:hover { color: var(--accent-hover); }
-ul[role="list"], .nav__menu, .chips, .profile-links { list-style: none; padding: 0; }
+.subjects, .achievements, .nav__menu, .chips, .profile-links { list-style: none; padding: 0; }
 h1, h2, h3, h4 { font-family: var(--font-serif); font-weight: 600; line-height: 1.15; letter-spacing: -.01em; }
 html.no-scroll { overflow: hidden; }
 

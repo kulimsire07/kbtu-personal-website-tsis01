@@ -12,7 +12,7 @@ Only files in `htdocs/` are deployed. Do not add a backend, a build step or a fr
 ## Commands
 
     cd htdocs && python3 -m http.server 8080   # local preview
-    node --test tests/                          # automated checks
+    node --test tests/site-checks.test.mjs                          # automated checks
 
 ## Conventions
 - Vanilla HTML5 / CSS3 / ES6 modules. No dependencies at runtime except Google Fonts and the Web3Forms API.
