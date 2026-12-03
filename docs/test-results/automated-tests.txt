@@ -1,0 +1,24 @@
+✔ AT-01 · locales: all three dictionaries have identical key sets (NFR-06, T5) (1.983084ms)
+✔ AT-02 · locales: every key used in HTML and JS exists and is non-empty in every language (AC-01) (0.309625ms)
+✔ AT-03 · translations: KK and RU are really translated (no English copies of long strings) (0.853875ms)
+✔ AT-04 · Kazakh-specific letters are present in kk.json (NFR-08) (0.134416ms)
+✔ AT-05 · document basics: UTF-8, lang, viewport, title, description, exactly one h1 (NFR-08, NFR-02) (0.289958ms)
+✔ AT-06 · accessibility: skip link targets <main id="main"> and landmarks exist (AC-08) (0.122375ms)
+✔ AT-07 · accessibility: every <img> has alt, width and height; content images have localized alt (AC-09) (0.281334ms)
+✔ AT-08 · accessibility: every form field has a <label for> (NFR-02) (0.112583ms)
+✔ AT-09 · links: in-page navigation anchors point to existing ids (0.234875ms)
+✔ AT-10 · links: every local file referenced by HTML exists (no missing assets) (0.378416ms)
+✔ AT-11 · security: external links open safely with rel="noopener noreferrer" (NFR-05, AC-04) (0.178708ms)
+✔ AT-12 · security: no innerHTML, outerHTML, document.write, eval or inline handlers (NFR-05) (0.643667ms)
+✔ AT-13 · privacy: no student ID, phone number, IIN or e-mail address is published (NFR-04) (1.924417ms)
+✔ AT-14 · deployment: .htaccess forces HTTPS (301) and sends a Content-Security-Policy (AC-11) (0.262125ms)
+✔ AT-15 · unit: language resolution order ?lang → storage → browser → en (FR-02, AC-02) (1.044167ms)
+✔ AT-16 · unit: contact form validation (FR-09, AC-06) (0.707542ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 16
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 96.682584
