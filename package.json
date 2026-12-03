@@ -1,0 +1,12 @@
+{
+  "name": "kbtu-personal-website-tsis01",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Trilingual personal website of Eleonora Tursynkul (KBTU TSIS #01)",
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/site-checks.test.mjs",
+    "start": "python3 -m http.server 8080 --directory htdocs"
+  },
+  "license": "MIT"
+}
