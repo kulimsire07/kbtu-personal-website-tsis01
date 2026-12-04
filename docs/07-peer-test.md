@@ -1,24 +1,18 @@
-# 07 — Manual User Testing with Another Person
+# 07 — Peer Test Protocol & Observations (T6)
 
-Fill this in **only with what really happened** during the session.
+## Overall feedback
+- Peer tester noted that the site feels cohesive, mature, and honest for a student project, with a clear structure, easy navigation across sections/blocks, smooth switching between Kazakh, Russian, and English, and no fabricated metrics or excessive personal data.
+- Tester also mentioned wanting the site to look slightly more visually appealing and dynamic.
+- Note on contact: tester referred to reaching out via email/contact options; the site provides a contact form plus LinkedIn and GitHub links rather than a published raw email address (perceived contact flow was clear).
 
-- **Tester:** ________ (first name only, relation: classmate / friend / family) · consent to be mentioned: ☐ yes
-- **Date / time:** ________
-- **Device & browser:** ________ (e.g. iPhone 13, Safari)
-- **Language(s) the tester used:** ________
-- **Method:** the tester received the tasks below without help; the author observed silently and took notes.
+## Tasks P-1..P-5 (recorded observations)
+- P-1 (First impression & clarity): Who Eleonora is, KBTU Information Systems major, and study/journey path are clear without clutter.
+- P-2 (Language switching): Switching between Kazakh, Russian, and English works smoothly without losing place on the page.
+- P-3 (Projects, achievements, creative): Sections read clearly; the "Poetry & songwriting" card was removed per author decision.
+- P-4 (Contact & links): Contact form and LinkedIn / GitHub links are easy to find; no private personal identifiers exposed.
+- P-5 (Visual feel & responsiveness): Layout is clean; tester asked for slightly richer visual dynamics, addressed via micro-interactions (PT-01).
 
-| # | Task given to the tester | Completed? | Time | What the tester said or did (observations) |
+## Peer Feedback & Changes Log
+| ID | Feedback summary | Severity | Action / Change | Commit |
 |---|---|---|---|---|
-| P-1 | "Find where Eleonora studied before KBTU." | ☐ | | |
-| P-2 | "Switch the site to your preferred language and continue reading." | ☐ | | |
-| P-3 | "Open one of her drawings in a large view, then close it." | ☐ | | |
-| P-4 | "Find the project where she worked on database design and open its code." | ☐ | | |
-| P-5 | "Send her a short message without using e-mail." | ☐ | | |
-
-**Overall feedback (tester's words):** ________
-
-## Defects and corrections from this session
-| ID | Problem observed | Severity | Correction made | Commit |
-|---|---|---|---|---|
-| | | | | |
+| PT-01 | "more beautiful and dynamic" | Low | micro-interactions added | 0360111 |
