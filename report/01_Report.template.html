@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>01_Report — Software Engineering TSIS #01 — Tursynkul Eleonora</title>
+<base href="{{REPO_URL}}">
+<style>
+  @page { size: A4; margin: 16mm 15mm 18mm; }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; font-size: 10.5pt; line-height: 1.5; color: #18181B; margin: 0; }
+  h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; color: #18181B; line-height: 1.2; }
+  h1 { font-size: 26pt; margin: 0 0 6pt; }
+  h2 { font-size: 16pt; margin: 22pt 0 8pt; padding-bottom: 4pt; border-bottom: 2px solid #9A3412; break-after: avoid; }
+  h3 { font-size: 12pt; margin: 14pt 0 6pt; color: #7C2D12; break-after: avoid; }
+  p { margin: 0 0 7pt; }
+  a { color: #9A3412; }
+  code { font-family: Menlo, Consolas, monospace; font-size: 8.8pt; background: #F6E9E0; padding: 0 3px; border-radius: 3px; }
+  pre { font-family: Menlo, Consolas, monospace; font-size: 7.6pt; line-height: 1.25; background: #FAF8F5; border: 1px solid #E7E1D8; border-radius: 6px; padding: 8pt; white-space: pre; overflow: hidden; break-inside: avoid; }
+  table { width: 100%; border-collapse: collapse; margin: 6pt 0 10pt; font-size: 8.8pt; break-inside: auto; }
+  th, td { border: 1px solid #E0D8CC; padding: 4pt 5pt; text-align: left; vertical-align: top; }
+  th { background: #F3EEE7; font-weight: 600; }
+  tr { break-inside: avoid; }
+  .cover { min-height: 250mm; display: flex; flex-direction: column; justify-content: center; break-after: page; }
+  .eyebrow { color: #9A3412; letter-spacing: .14em; text-transform: uppercase; font-size: 9pt; font-weight: 600; }
+  .meta { margin-top: 18pt; border-top: 1px solid #E7E1D8; }
+  .meta td { border: 0; border-bottom: 1px solid #F0EAE1; font-size: 10pt; padding: 5pt 4pt; }
+  .meta td:first-child { width: 34%; color: #52525B; }
+  .toc ol { columns: 2; font-size: 10pt; }
+  .pass { color: #166534; font-weight: 600; }
+  .warn { color: #B45309; font-weight: 600; }
+  .note { background: #F6E9E0; border-left: 3px solid #9A3412; padding: 6pt 9pt; border-radius: 4px; margin: 6pt 0 10pt; }
+  figure { margin: 8pt 0 12pt; break-inside: avoid; text-align: center; }
+  figure img { max-width: 100%; max-height: 105mm; border: 1px solid #E7E1D8; border-radius: 4px; }
+  figcaption { font-size: 8.5pt; color: #52525B; margin-top: 3pt; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt; }
+  .two figure img { max-height: 80mm; }
+  .page-break { break-before: page; }
+  .gallery figure img { max-height: 95mm; }
+  .small { font-size: 8.5pt; color: #52525B; }
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<section class="cover">
+  <p class="eyebrow">KBTU · Software Engineering · Teacher-Supervised Individual Study #01</p>
+  <h1>Vibe-Coded Trilingual Personal Website</h1>
+  <p style="font-size:13pt;color:#52525B">01_Report — requirements, design, implementation, testing, AI workflow, deployment and reflection</p>
+  <table class="meta">
+    <tr><td>Student</td><td>Tursynkul Eleonora Aidynkyzy</td></tr>
+    <tr><td>Student ID</td><td>{{STUDENT_ID}}</td></tr>
+    <tr><td>Programme</td><td>Information Systems, KBTU (course: Software Engineering, Tue 16:00–19:00)</td></tr>
+    <tr><td>Public HTTPS URL</td><td><a href="https://eleonora-tursynkul.freedev.app">https://eleonora-tursynkul.freedev.app</a></td></tr>
+    <tr><td>Repository (02_Source)</td><td><a href="https://github.com/kulimsire07/kbtu-personal-website-tsis01">github.com/kulimsire07/kbtu-personal-website-tsis01</a></td></tr>
+    <tr><td>Release tag</td><td><code>v1.0.0</code> → commit <code>{{RELEASE_COMMIT}}</code></td></tr>
+    <tr><td>Final commit identifier</td><td><code>{{FINAL_COMMIT}}</code></td></tr>
+    <tr><td>Commits in repository</td><td>{{COMMIT_COUNT}}</td></tr>
+    <tr><td>Vibe-coding platform</td><td><strong>Bolt.new</strong> (free plan, no subscription purchased)</td></tr>
+    <tr><td>Other AI tools</td><td>Claude (claude.ai, Claude Opus 5.5) · Gemini (read-only code review)</td></tr>
+    <tr><td>Hosting</td><td>InfinityFree free subdomain, static files in <code>htdocs/</code></td></tr>
+    <tr><td>Launch date</td><td>2026-12-04</td></tr>
+    <tr><td>Report generated</td><td>{{BUILD_DATE}}</td></tr>
+  </table>
+</section>
+
+<section class="toc">
+  <h2>Contents</h2>
+  <ol>
+    <li>Overview &amp; Definition of Done</li>
+    <li>T1 Requirements baseline &amp; Agile plan</li>
+    <li>T2 Content, privacy &amp; ethics</li>
+    <li>T3 Software design &amp; UML</li>
+    <li>T4 Vibe-coded implementation</li>
+    <li>T5 Three-language experience</li>
+    <li>T6 Testing, security &amp; quality</li>
+    <li>T7 Repository, AI workflow &amp; agentic review</li>
+    <li>T8 Deployment, launch evidence &amp; reflection</li>
+    <li>Teacher supervision checkpoints log</li>
+    <li>Appendix: screenshot evidence</li>
+  </ol>
+</section>
+
+<!-- ============ 1. OVERVIEW ============ -->
+<h2>1. Overview &amp; Definition of Done</h2>
+<p>The project is a single-page, static, trilingual (Kazakh / Russian / English) personal website built through a documented engineering process: requirements and design were written and committed <em>before</em> any code was generated; a first version was vibe-coded in <strong>Bolt.new</strong>; the output was inspected, refactored and tested; an independent AI agent reviewed the code; and the release was deployed to an InfinityFree HTTPS subdomain and tagged <code>v1.0.0</code>.</p>
+<table>
+  <tr><th>Definition of Done (from the brief)</th><th>Status</th><th>Evidence</th></tr>
+  <tr><td>Public website opens through HTTPS, no broken essential links or missing assets</td><td class="pass">Met</td><td>All requests 200 on the live site (Fig. 04-live-network); AT-09/AT-10</td></tr>
+  <tr><td>KK / RU / EN content complete, consistent, usable on desktop and mobile</td><td class="pass">Met</td><td>AT-01…AT-04, TC-02/03/12/14, peer test on a smartphone</td></tr>
+  <tr><td>Evidence traces requirements → design → code → tests → review → deployment</td><td class="pass">Met</td><td>Traceability table (§7.1), defects log, review decisions, checkpoints log</td></tr>
+  <tr><td>Student can explain code, architecture, AI decisions, security and limitations</td><td class="pass">Prepared</td><td>§4–§9; known limitations in §9.3</td></tr>
+</table>
+
+<!-- ============ 2. T1 ============ -->
+<h2>2. T1 — Requirements baseline &amp; Agile plan</h2>
+<p class="small">Source: <code>docs/01-requirements.md</code> (baseline v0.1 committed on 2026-12-03 before code generation; v0.2 change log after Iteration 1).</p>
+
+<h3>2.1 Audience, goals, scope, constraints, exclusions</h3>
+<table>
+  <tr><th style="width:22%">Item</th><th>Definition</th></tr>
+  <tr><td>Target audience</td><td>A1 KBTU instructors and TAs · A2 internship recruiters and mentors · A3 classmates and teammates</td></tr>
+  <tr><td>User goals</td><td>G1 understand who Eleonora is within 30 s · G2 see education, subjects and two real projects with her role · G3 read in KK/RU/EN · G4 contact her without seeing private data</td></tr>
+  <tr><td>Scope</td><td>Single-page static site with anchored sections, three languages, Web3Forms contact form, InfinityFree HTTPS subdomain, public GitHub repository</td></tr>
+  <tr><td>Constraints</td><td>C1 free tools only (Bolt.new free plan, InfinityFree, GitHub) · C2 static hosting, no Node runtime, PHP <code>mail()</code> disabled · C3 deadline 2026-12-06 23:59:59 · C4 individual work, truthful content</td></tr>
+  <tr><td>Exclusions</td><td>No login (nothing private is published, so no access control is needed) · no CMS, blog, comments, analytics, cookies set by the site · no student ID, date of birth, phone, address, IIN, grades or documents</td></tr>
+</table>
+
+<h3>2.2 Risks</h3>
+<table>
+  <tr><th>ID</th><th>Risk</th><th>L</th><th>I</th><th>Mitigation</th><th>Outcome</th></tr>
+  <tr><td>R-01</td><td>AI-generated text contains fabricated claims</td><td>H</td><td>H</td><td>Line-by-line fact check</td><td class="warn">Occurred (D-04), fixed</td></tr>
+  <tr><td>R-02</td><td>KK/RU translation unnatural or wrong</td><td>M</td><td>H</td><td>Author review + peer check</td><td>Untranslated labels found (D-05), fixed</td></tr>
+  <tr><td>R-03</td><td>InfinityFree outage / unreachable</td><td>M</td><td>M</td><td>GitHub + local backup; document</td><td class="warn">Upload limit (D-10) and slow/anti-bot host, documented</td></tr>
+  <tr><td>R-04</td><td>Contact-form spam</td><td>M</td><td>L</td><td>Honeypot + Web3Forms filtering</td><td>Implemented</td></tr>
+  <tr><td>R-05</td><td>Bolt.new free tokens exhausted</td><td>M</td><td>M</td><td>One well-specified prompt; export v1 at once</td><td>Did not occur</td></tr>
+  <tr><td>R-06</td><td>Oversharing personal data</td><td>L</td><td>H</td><td>Public/private/omitted classification</td><td>Mitigated, EXIF/GPS removed</td></tr>
+  <tr><td>R-07</td><td>Large photos slow on mobile</td><td>M</td><td>M</td><td>Resize, width/height, lazy loading</td><td>Implemented</td></tr>
+</table>
+
+<h3>2.3 Functional requirements (12)</h3>
+<table>
+  <tr><th style="width:9%">ID</th><th>Requirement</th></tr>
+  <tr><td>FR-01</td><td>Hero shows full name, role ("Information Systems student at KBTU"), short introduction and portrait.</td></tr>
+  <tr><td>FR-02</td><td>Language switcher ҚАЗ / РУС / ENG always visible in the sticky navigation; choice persists via <code>localStorage</code> and <code>?lang=</code>.</td></tr>
+  <tr><td>FR-03</td><td>Chronological Journey: Atyrau (gymnasium, until 2022) → Astana (Binom School named after Alikhan Bokeikhan, 2022–2024) → Almaty (KBTU, 2024–present) → Master's. <em>v0.2: interactive stepper.</em></td></tr>
+  <tr><td>FR-04</td><td>Education section: KBTU, Information Systems major, previous high school.</td></tr>
+  <tr><td>FR-05</td><td>Four completed subjects, each with an accurate 1–2 sentence description.</td></tr>
+  <tr><td>FR-06</td><td>Two projects (Koktem Park Hotel; RentLook) with role, stack/methods and a safe public link where one exists.</td></tr>
+  <tr><td>FR-07</td><td>Creative &amp; hobbies: still-life drawings, horseback riding, reading (Elif Shafak collection); gallery images open in an accessible lightbox.</td></tr>
+  <tr><td>FR-08</td><td>Future plans: complete the Bachelor's degree and pursue a Master's degree.</td></tr>
+  <tr><td>FR-09</td><td>Contact form (name, email, message) with localized validation, honeypot, Web3Forms AJAX, success / error / offline-fallback states.</td></tr>
+  <tr><td>FR-10</td><td>Footer with GitHub and LinkedIn links and a short privacy statement.</td></tr>
+  <tr><td>FR-11</td><td>Navigation highlights the current section; reading-progress bar.</td></tr>
+  <tr><td>FR-12</td><td><em>(added in v0.2)</em> Achievements &amp; milestones: IELTS; admission with a grant to the Architecture programme at CEU Cardenal Herrera University (Spain); Binom School graduation; project roles.</td></tr>
+</table>
+
+<h3>2.4 Non-functional requirements (9)</h3>
+<table>
+  <tr><th style="width:9%">ID</th><th style="width:17%">Category</th><th>Measurable requirement</th></tr>
+  <tr><td>NFR-01</td><td>Responsiveness</td><td>Works from 320 px to 1920 px with no horizontal scroll.</td></tr>
+  <tr><td>NFR-02</td><td>Accessibility</td><td>WCAG 2.1 AA: contrast ≥ 4.5:1, keyboard use, skip link, landmarks, one h1, alt text, visible focus, reduced motion respected.</td></tr>
+  <tr><td>NFR-03</td><td>Performance</td><td>Lighthouse mobile Performance ≥ 90 (local); lazy-loaded images; no framework.</td></tr>
+  <tr><td>NFR-04</td><td>Privacy</td><td>No private identifiers; only voluntary form data is processed; <em>v0.2: photo EXIF/GPS metadata removed.</em></td></tr>
+  <tr><td>NFR-05</td><td>Security</td><td>HTTPS-only; dynamic text via <code>textContent</code>; <code>rel="noopener noreferrer"</code>; no secrets in the repository.</td></tr>
+  <tr><td>NFR-06</td><td>Maintainability</td><td>All text in <code>locales/*.json</code>; no build step; README + AGENTS.md; automated tests.</td></tr>
+  <tr><td>NFR-07</td><td>Usability</td><td>Language changes in one click from any section, scroll position kept.</td></tr>
+  <tr><td>NFR-08</td><td>Internationalisation</td><td>UTF-8, correct <code>&lt;html lang&gt;</code>, Kazakh letters render on the deployed site.</td></tr>
+  <tr><td>NFR-09</td><td>Compatibility</td><td>Latest Chrome, Safari (macOS/iOS), Firefox.</td></tr>
+</table>
+
+<h3>2.5 User stories &amp; acceptance criteria (9 stories, 13 criteria)</h3>
+<table>
+  <tr><th style="width:9%">Story</th><th>User story</th><th style="width:44%">Acceptance criteria (Given / When / Then)</th></tr>
+  <tr><td>US-01</td><td>As an instructor, I want to switch between KK, RU and EN from any section, so that I read in my preferred language.</td><td><b>AC-01</b> Given ENG at #projects, When I click ҚАЗ, Then all text, <code>lang</code>, title and description change and the view stays at #projects.<br><b>AC-02</b> Given I chose RU, When I reload or open <code>?lang=ru</code>, Then the page opens in Russian.</td></tr>
+  <tr><td>US-02</td><td>As a recruiter, I want the education path in order, so that I understand her background.</td><td><b>AC-03</b> Given the Journey, Then Atyrau → Astana (2022–2024) → KBTU (2024–present) appear in order.</td></tr>
+  <tr><td>US-03</td><td>As a recruiter, I want real projects with her role, so that I can judge skills.</td><td><b>AC-04</b> When I activate the Koktem Park Hotel link, Then GitHub opens in a new tab with <code>rel="noopener noreferrer"</code>.</td></tr>
+  <tr><td>US-04</td><td>As a visitor, I want to view artwork larger.</td><td><b>AC-05</b> When I click or press Enter on an artwork, Then a lightbox opens with focus inside; Escape closes it and returns focus.</td></tr>
+  <tr><td>US-05</td><td>As a visitor, I want to send a message without seeing private contacts.</td><td><b>AC-06</b> Given empty/invalid input, When I submit, Then a localized error is announced and nothing is sent.<br><b>AC-07</b> Given valid input, Then the message is sent and a localized success appears; Given a network failure, Then an error with LinkedIn/GitHub fallback appears.</td></tr>
+  <tr><td>US-06</td><td>As a keyboard / screen-reader user, I want to navigate without a mouse.</td><td><b>AC-08</b> When I press Tab once, Then "Skip to content" appears and moves focus to main.<br><b>AC-09</b> Every content image has meaningful alt text in the current language.</td></tr>
+  <tr><td>US-07</td><td>As a mobile visitor, I want a readable layout.</td><td><b>AC-10</b> At 375 px: no horizontal scroll, menu button, tap targets ≥ 44 px.</td></tr>
+  <tr><td>US-08</td><td>As any visitor, I want a secure, transparent site.</td><td><b>AC-11</b> Opening <code>http://</code> leads to <code>https://</code> (301).<br><b>AC-12</b> The footer privacy statement explains what the form collects and where it goes.</td></tr>
+  <tr><td>US-09</td><td><em>(v0.2)</em> As a visitor, I want to explore the journey stage by stage.</td><td><b>AC-13</b> Clicking a stage or pressing → / ← / Home / End selects it, shows only its panel and updates the progress line and counter; vertical on 375 px.</td></tr>
+</table>
+
+<h3>2.6 Prioritized backlog &amp; iterations</h3>
+<table>
+  <tr><th>PBI</th><th>Item</th><th>Priority</th><th>Iteration</th><th>Traces to</th></tr>
+  <tr><td>PBI-01</td><td>Requirements, privacy review, design &amp; UML</td><td>Must</td><td>1</td><td>T1–T3</td></tr>
+  <tr><td>PBI-02</td><td>Bolt.new v1 prototype from the baseline prompt</td><td>Must</td><td>1</td><td>FR-01…FR-10</td></tr>
+  <tr><td>PBI-03</td><td>Semantic single-page structure + content</td><td>Must</td><td>1</td><td>FR-01, FR-03…FR-08</td></tr>
+  <tr><td>PBI-04</td><td>i18n engine + KK/RU/EN dictionaries</td><td>Must</td><td>1</td><td>FR-02, NFR-07, NFR-08</td></tr>
+  <tr><td>PBI-05</td><td>Responsive editorial styling</td><td>Must</td><td>1</td><td>NFR-01, NFR-02</td></tr>
+  <tr><td>PBI-06</td><td>Contact form + validation + fallback</td><td>Must</td><td>2</td><td>FR-09, NFR-05</td></tr>
+  <tr><td>PBI-07</td><td>Accessibility pass</td><td>Must</td><td>2</td><td>NFR-02</td></tr>
+  <tr><td>PBI-08</td><td>Automated tests + manual peer test</td><td>Must</td><td>2</td><td>T6</td></tr>
+  <tr><td>PBI-09</td><td>Agentic code review + fixes</td><td>Must</td><td>2</td><td>T7</td></tr>
+  <tr><td>PBI-10</td><td>Deploy to InfinityFree HTTPS + <code>.htaccess</code></td><td>Must</td><td>3</td><td>FR-10, NFR-05, AC-11</td></tr>
+  <tr><td>PBI-11</td><td>Lightbox, progress bar, scroll reveal</td><td>Should</td><td>2</td><td>FR-07, FR-11</td></tr>
+  <tr><td>PBI-12</td><td>Release tag, report, demo</td><td>Must</td><td>3</td><td>T8</td></tr>
+</table>
+<p><b>Iteration 1 — Prototype (Dec 3–4):</b> PBI-01…05, working trilingual local version. <b>Iteration 2 — Quality (Dec 4):</b> PBI-06…09, 11, tested, reviewed and accessible. <b>Iteration 3 — Launch (Dec 4–5):</b> PBI-10, 12, public HTTPS release and evidence.</p>
+<div class="note"><b>Requirements change log.</b> v0.1 (2026-12-03): baseline before code generation. v0.2 (2026-12-04): FR-12 added (achievements were required but missing); FR-03 changed to an interactive stepper and US-09/AC-13 added (Bolt v1 produced a static list, D-03); NFR-04 clarified (EXIF/GPS removal). Changes after each checkpoint: §10.</div>
+
+<!-- ============ 3. T2 ============ -->
+<h2>3. T2 — Content, privacy &amp; ethics</h2>
+<p class="small">Source: <code>docs/02-content-privacy.md</code>.</p>
+<h3>3.1 Content inventory (all items exist in KK / RU / EN)</h3>
+<table>
+  <tr><th>Item</th><th>KK/RU/EN</th><th>Source</th><th>Owner</th><th>Licence / permission</th></tr>
+  <tr><td>Texts: intro, journey, education, subjects, projects, achievements, plans, UI labels, validation messages, metadata</td><td>✓ ✓ ✓</td><td>Written by the author, AI-assisted drafting, reviewed</td><td>Eleonora Tursynkul</td><td>Own work</td></tr>
+  <tr><td><code>assets/profile.jpg</code> graduation portrait</td><td>alt ✓✓✓</td><td>Personal photo taken by a classmate</td><td>Subject: the author</td><td>Classmate consented to portfolio publication; no third parties visible</td></tr>
+  <tr><td><code>assets/art1.jpg</code> pencil still life; <code>art2.jpg</code> watercolour studies</td><td>alt ✓✓✓</td><td>Original artwork</td><td>Eleonora Tursynkul</td><td>Own work, all rights reserved</td></tr>
+  <tr><td><code>assets/horse.jpg</code> horseback riding</td><td>alt ✓✓✓</td><td>Personal photo</td><td>Subject: the author</td><td>No third parties visible</td></tr>
+  <tr><td>Fonts Inter, Playfair Display, PT Serif</td><td>—</td><td>Google Fonts</td><td>Font authors</td><td>SIL Open Font License 1.1</td></tr>
+  <tr><td>Icons (favicon, zoom, GitHub/LinkedIn marks)</td><td>—</td><td>Own inline/SVG files; brand marks used only to link own profiles</td><td>Author / brand owners</td><td>Own work; brand guidelines</td></tr>
+  <tr><td>Koktem Park Hotel repository link</td><td>✓✓✓</td><td>github.com/A1uaa/Hotel-Booking-System</td><td>Team project</td><td>Public repository</td></tr>
+</table>
+<h3>3.2 Personal data classification</h3>
+<table>
+  <tr><th>Detail</th><th>Class</th><th>Reason</th></tr>
+  <tr><td>Full name, university, major, cities (city level), schools, subjects (no grades), project roles, hobbies, achievements</td><td class="pass">Public</td><td>Required content; professional identity</td></tr>
+  <tr><td>GitHub, LinkedIn</td><td class="pass">Public</td><td>Professional contact channels</td></tr>
+  <tr><td>Personal e-mail</td><td class="warn">Private</td><td>Not shown; messages arrive through the form</td></tr>
+  <tr><td>Student ID, date of birth, phone, address, IIN, grades, documents, certificates' scans</td><td>Omitted</td><td>Private identifiers; prohibited by the brief</td></tr>
+  <tr><td>Photo EXIF/GPS metadata</td><td>Omitted</td><td>Removed by re-encoding before publishing (originals kept offline)</td></tr>
+  <tr><td>Hosting / GitHub / e-mail passwords</td><td>Private</td><td>Never stored in repository or report; FTP password rotated after a plain-FTP upload (D-10)</td></tr>
+  <tr><td>Hobby "poetry and songwriting"</td><td>Omitted</td><td>Removed from the site by the author's own decision during the final content review</td></tr>
+</table>
+<h3>3.3 Privacy &amp; ethical risk assessment</h3>
+<table>
+  <tr><th style="width:18%">Risk</th><th>Assessment and control</th></tr>
+  <tr><td>Oversharing</td><td>Classification above applied before publishing; contact form replaces a visible e-mail; EXIF/GPS stripped from all photos.</td></tr>
+  <tr><td>Copyright</td><td>Only own photos/artwork, OFL fonts and own icons; every reused component listed in <code>THIRD_PARTY_LICENSES.md</code>.</td></tr>
+  <tr><td>False claims</td><td>Every sentence checked against verified facts. Bolt v1 invented "school years in Atyrau, where my love for drawing began" (D-04), which was removed. RentLook is described honestly as a concept and audit, not a launched product. IELTS is stated without a score.</td></tr>
+  <tr><td>Bias in generated text</td><td>AI tends to inflated, generic wording ("passionate", "expert"); replaced by specific, modest statements; translations checked for natural, culturally appropriate wording.</td></tr>
+  <tr><td>Account security</td><td>Strong unique passwords; no credentials committed; Web3Forms key is a public client key that can only deliver mail to the owner; FTP password changed after plain-FTP use.</td></tr>
+</table>
+<p><b>Contact method:</b> Web3Forms form (name, email, message) plus LinkedIn and GitHub. Data goes only to Web3Forms for delivery to the owner's inbox; nothing is stored on the site. The privacy statement is published in all three languages in the footer.</p>
+
+<!-- ============ 4. T3 ============ -->
+<h2>4. T3 — Software design &amp; UML</h2>
+<p class="small">Source: <code>docs/03-design.md</code>; editable Mermaid sources in <code>docs/diagrams/*.mmd</code>.</p>
+<h3>4.1 Sitemap</h3>
+<pre>index.html (?lang=kk|ru|en)
+├── #top          Hero (name, role, intro, portrait)
+├── #journey      Interactive Journey stepper (Atyrau → Astana → Almaty/KBTU → Master's)
+├── #education    Education (KBTU · Information Systems · Binom School · Atyrau gymnasium) + #subjects
+├── #projects     Projects (Koktem Park Hotel · RentLook)
+├── #achievements Achievements &amp; milestones
+├── #creative     Creative &amp; hobbies (gallery + lightbox, riding, reading)
+├── #plans        Future plans
+├── #contact      Contact form + GitHub / LinkedIn
+└── footer        Privacy statement · © · source link</pre>
+<h3>4.2 Low-fidelity wireframes</h3>
+<div class="two">
+<pre>DESKTOP (≥ 1024 px)
+┌───────────────────────────────────────┐
+│▓▓▓▓░░░░ reading progress              │
+│ E·T  Journey Education … ҚАЗ|РУС|ENG  │
+├───────────────────────────────────────┤
+│ Name (serif H1)          ┌──────────┐ │
+│ IS student · KBTU        │ portrait │ │
+│ intro paragraph          │          │ │
+│ [Projects] [Contact]     └──────────┘ │
+├───────────────────────────────────────┤
+│ Journey ●── Atyrau ──●── Astana ──●── │
+│ Subjects [card][card][card][card]     │
+│ Projects [ Koktem ]  [ RentLook ]     │
+│ Creative [art1][art2][horse]          │
+│ Contact  [form…]   GitHub · LinkedIn  │
+│ Footer   privacy statement            │
+└───────────────────────────────────────┘</pre>
+<pre>MOBILE (375 px)
+┌─────────────────────┐
+│▓▓░░ progress        │
+│ E·T  ҚАЗ|РУС|ENG  ☰ │
+├─────────────────────┤
+│    ┌───────────┐    │
+│    │ portrait  │    │
+│    └───────────┘    │
+│ Name / role / intro │
+│ [Projects][Contact] │
+├─────────────────────┤
+│ ● Atyrau            │
+│ │   vertical        │
+│ ● Astana  stepper   │
+│ ● KBTU              │
+├─────────────────────┤
+│ [card] one column   │
+│ [art1] [art2]       │
+│ [contact form]      │
+└─────────────────────┘</pre>
+</div>
+<h3>4.3 Architecture, navigation, language switching and storage</h3>
+<p>Static client-side site with no backend and no build step. <b>index.html</b> holds semantic landmarks and a <code>data-i18n</code> key on every text node (English inline as no-JS fallback). <b>css/styles.css</b> defines design tokens as custom properties, mobile-first layout and reduced-motion rules. <b>js/i18n.js</b> resolves the language (<code>?lang=</code> → <code>localStorage</code> → browser language → <code>en</code>), fetches <code>locales/{lang}.json</code>, writes text with <code>textContent</code> and an attribute allow-list (<code>alt, aria-label, placeholder, content, title</code>), updates <code>&lt;html lang&gt;</code>, title and description, stores the choice and calls <code>history.replaceState</code>, so the page never reloads and the scroll position is kept. <b>js/nav.js</b> provides the mobile menu, active-section highlight, progress bar, IntersectionObserver reveal, the Journey stepper (ARIA tabs) and the lightbox (focus management, Escape, <code>inert</code> background). <b>js/contact.js</b> validates input, checks the honeypot and posts JSON to Web3Forms with a timeout and an offline fallback. <b>.htaccess</b> forces HTTPS and sends security headers. <b>Storage:</b> exactly one <code>localStorage</code> key (<code>lang</code>); no cookies set by the site; no server-side storage.</p>
+<div class="two">
+  {{FIG:00-uml-component.png|Fig. T3-1 Component diagram (Mermaid source: docs/diagrams/component-diagram.mmd)}}
+  {{FIG:00-uml-sequence-lang.png|Fig. T3-2 Sequence diagram: language switching (docs/diagrams/sequence-language-switch.mmd)}}
+</div>
+<p class="small">A second sequence diagram for the contact form is in <code>docs/diagrams/sequence-contact-form.mmd</code>.</p>
+<h3>4.4 Design decisions &amp; trade-offs</h3>
+<table>
+  <tr><th>ID</th><th>Decision</th><th>Alternatives</th><th>Trade-off</th></tr>
+  <tr><td>DD-01</td><td>Vanilla HTML/CSS/ES6, no framework</td><td>React/Vite, Tailwind</td><td>+ tiny, fast, uploads directly to InfinityFree, every line explainable · − more manual code, no component system</td></tr>
+  <tr><td>DD-02</td><td>Translations in JSON files loaded with <code>fetch</code></td><td>Inline JS object; three HTML copies</td><td>+ content separated from presentation, one structure for all languages · − needs HTTP (not <code>file://</code>), one request per language</td></tr>
+  <tr><td>DD-03</td><td>Web3Forms AJAX contact form</td><td>PHP <code>mail()</code>, <code>mailto:</code> only</td><td>+ works on static hosting, no e-mail exposed · − third-party dependency, so an offline fallback is required</td></tr>
+  <tr><td>DD-04</td><td>Single page with anchors</td><td>Multi-page site</td><td>+ language switch never loses position, simple navigation · − longer page, so progress bar and sticky nav</td></tr>
+  <tr><td>DD-05</td><td>Images as separate files, no inline <code>data:</code> URIs</td><td>Inline SVG/base64 in CSS/HTML</td><td>+ stricter CSP (<code>img-src 'self'</code>), cacheable · − one extra request (zoom icon)</td></tr>
+</table>
+<p><b>Reuse &amp; licences:</b> Google Fonts (Inter, Playfair Display, PT Serif — OFL 1.1), Web3Forms API (terms of service), Vite only inside the non-deployed Bolt prototype (MIT). Code is MIT-licensed (<code>LICENSE</code>); photos and artwork are © the author.</p>
+
+<!-- ============ 5. T4 ============ -->
+<h2>5. T4 — Vibe-coded implementation</h2>
+<h3>5.1 Workflow from requirements to first version</h3>
+<p>After the baseline documents were committed (Fig. 00-git-log), one structured prompt was sent to <b>Bolt.new (free plan)</b>. The prompt referenced FR/NFR/AC IDs, hard constraints (static files, no framework, <code>textContent</code> only, no fabricated facts, no PII), the exact content, the design system and an output contract (file tree + FR mapping table). The exact prompt and complete response are in <b>03_AI_Evidence.pdf, Exchange 02</b>; the first usable output is committed unchanged in <code>prototype/bolt-v1/</code> (not deployed).</p>
+<div class="two">
+  {{FIG:01-bolt-v1.png|Fig. T4-1 First usable output in Bolt.new (v1)}}
+  {{FIG:01-bolt-code.png|Fig. T4-2 Bolt.new v1 file tree and code}}
+</div>
+<h3>5.2 Inspection of generated files and what was changed</h3>
+<table>
+  <tr><th>ID</th><th>Finding in Bolt v1</th><th>Correction in v1.0</th></tr>
+  <tr><td>D-01</td><td><code>.lightbox{display:grid}</code> overrode <code>[hidden]</code>, so a dark overlay covered the site</td><td>Global <code>[hidden]{display:none!important}</code></td></tr>
+  <tr><td>D-02</td><td>CSS reset typo <code>- {margin:0}</code></td><td><code>* {margin:0}</code></td></tr>
+  <tr><td>D-03</td><td>Journey was a static list</td><td>Interactive ARIA-tabs stepper (click, arrows, Home/End, swipe), vertical on phones</td></tr>
+  <tr><td>D-04</td><td><b>Fabricated claim</b> about Atyrau and drawing</td><td>Replaced with verified text only</td></tr>
+  <tr><td>D-05</td><td>"2024–PRESENT", "NEXT" untranslated in RU</td><td>All labels moved into <code>locales/*.json</code>; AT-01/AT-03 guard against regressions</td></tr>
+</table>
+<p>Unused code, placeholder text, unnecessary packages and secrets were removed: the deployed release contains only 15 static files (HTML, CSS, 3 JS modules, 3 JSON dictionaries, 4 photos, 2 SVG icons, favicon, <code>.htaccess</code>); Vite stays only in the archived prototype; no API keys other than the public Web3Forms client key; no lorem ipsum.</p>
+<h3>5.3 Code quality and separation of concerns</h3>
+<p>Semantic HTML (header / nav / main / section / footer, one h1, labelled form fields, figure/figcaption); maintainable CSS (tokens, BEM-like class names, mobile-first breakpoints, reduced-motion and forced-colours handling); ES6 modules with pure, testable functions (<code>resolveLang</code>, <code>format</code>, <code>validate</code>) exported for unit tests; all visible text in JSON dictionaries, so content is separated from presentation. <code>README.md</code> documents structure, commands and deployment; <code>AGENTS.md</code> documents scope, commands, conventions, hard privacy rules and acceptance criteria for AI agents.</p>
+<div class="two">
+  {{FIG:02-local-hero-en.png|Fig. T4-3 Refined version, English, desktop}}
+  {{FIG:02-local-journey-kk.png|Fig. T4-4 Interactive Journey stepper, Kazakh}}
+</div>
+
+<!-- ============ 6. T5 ============ -->
+<h2>6. T5 — Three-language experience</h2>
+<p>Complete Kazakh, Russian and English versions exist for all essential content, navigation labels, buttons, alt texts, aria-labels, form placeholders, validation and status messages, the privacy statement, and the page title and meta description: <b>{{KEY_COUNT}} keys</b> in each of <code>kk.json</code>, <code>ru.json</code>, <code>en.json</code>. A switcher <b>ҚАЗ | РУС | ENG</b> (with <code>aria-pressed</code> and <code>lang</code> on each button) is visible on every screen in the sticky navigation; switching never reloads the page, so visitors do not get lost. Structure and terminology are identical across languages (e.g. the school is consistently "Binom School named after Alikhan Bokeikhan / Binom School имени Алихана Бокейхана / Әлихан Бөкейхан атындағы Binom School").</p>
+<p>The document is UTF-8, <code>&lt;html lang&gt;</code> is updated to <code>kk</code>, <code>ru</code> or <code>en</code>, and Kazakh-specific letters (ә ғ қ ң ө ұ ү і) were verified on the deployed site (Fig. T5-1). Because Playfair Display may lack some Kazakh glyphs, PT Serif is declared as a per-glyph fallback. Automated checks AT-01 (identical key sets), AT-02 (no missing/empty keys), AT-03 (no untranslated English copies) and AT-04 (Kazakh letters present) prevent regressions.</p>
+<p><b>Translation review:</b> {{TRANSLATION_REVIEW}}</p>
+<div class="two">
+  {{FIG:04-live-kk.png|Fig. T5-1 Live site in Kazakh (deployed-site character check)}}
+  {{FIG:02-local-mobile-kk.png|Fig. T5-2 Mobile layout in Kazakh}}
+</div>
+
+<!-- ============ 7. T6 ============ -->
+<h2>7. T6 — Testing, security &amp; quality</h2>
+<h3>7.1 Requirements traceability (every acceptance criterion → test → result)</h3>
+<table>
+  <tr><th>AC</th><th>Requirement(s)</th><th>Manual test</th><th>Automated check</th><th>Result</th></tr>
+  <tr><td>AC-01</td><td>FR-02, NFR-07</td><td>TC-02</td><td>AT-02, AT-15</td><td class="pass">Pass</td></tr>
+  <tr><td>AC-02</td><td>FR-02</td><td>TC-03</td><td>AT-15</td><td class="pass">Pass</td></tr>
+  <tr><td>AC-03</td><td>FR-03, FR-04</td><td>TC-04</td><td>—</td><td class="pass">Pass</td></tr>
+  <tr><td>AC-04</td><td>FR-06, NFR-05</td><td>TC-05</td><td>AT-11</td><td class="pass">Pass</td></tr>
+  <tr><td>AC-05</td><td>FR-07</td><td>TC-06</td><td>—</td><td class="pass">Pass</td></tr>
+  <tr><td>AC-06</td><td>FR-09</td><td>TC-07</td><td>AT-16</td><td class="pass">Pass</td></tr>
+  <tr><td>AC-07</td><td>FR-09</td><td>TC-08, TC-09, TC-14 (live e-mail received)</td><td>—</td><td class="pass">Pass</td></tr>
+  <tr><td>AC-08</td><td>NFR-02</td><td>TC-10</td><td>AT-06</td><td class="pass">Pass</td></tr>
+  <tr><td>AC-09</td><td>NFR-02, T5</td><td>TC-11</td><td>AT-07</td><td class="pass">Pass</td></tr>
+  <tr><td>AC-10</td><td>NFR-01</td><td>TC-12</td><td>—</td><td class="pass">Pass</td></tr>
+  <tr><td>AC-11</td><td>NFR-05</td><td>TC-14</td><td>AT-14</td><td class="warn">Pass (HTTPS) · server 301 not externally observable</td></tr>
+  <tr><td>AC-12</td><td>FR-10, NFR-04</td><td>TC-14</td><td>AT-13</td><td class="pass">Pass</td></tr>
+  <tr><td>AC-13</td><td>FR-03</td><td>TC-04, TC-12</td><td>—</td><td class="pass">Pass</td></tr>
+</table>
+<p class="small">AC-11: the live site is served over HTTPS (padlock, document 200 over https). Chrome upgrades typed <code>http://</code> itself ("307 Internal Redirect"), and command-line requests receive the host's 856-byte anti-bot page (<code>Server: openresty</code>) before Apache, so the 301 rule in <code>.htaccess</code> (verified by AT-14) cannot be observed from outside. Recorded as a hosting limitation.</p>
+
+<h3>7.2 Executed tests (14 manual + 16 automated)</h3>
+<table>
+  <tr><th>ID</th><th>Area (brief category)</th><th>Expected result</th><th>Result</th></tr>
+  <tr><td>TC-01</td><td>Navigation</td><td>Each menu item scrolls to its section; active item underlined; sticky header</td><td class="pass">Pass</td></tr>
+  <tr><td>TC-02</td><td>Three-language switching</td><td>All text, title, <code>lang</code> change; view stays at the section</td><td class="pass">Pass</td></tr>
+  <tr><td>TC-03</td><td>Language persistence</td><td>Reload keeps RU; <code>?lang=kk</code> opens Kazakh</td><td class="pass">Pass</td></tr>
+  <tr><td>TC-04</td><td>Journey stepper</td><td>Chronological order; one panel; keyboard arrows/Home/End; counter updates</td><td class="pass">Pass</td></tr>
+  <tr><td>TC-05</td><td>Links</td><td>Project, GitHub, LinkedIn links open correct pages in new tabs</td><td class="pass">Pass</td></tr>
+  <tr><td>TC-06</td><td>Lightbox</td><td>Opens with caption; Escape closes; focus returns</td><td class="pass">Pass</td></tr>
+  <tr><td>TC-07</td><td>Form validation</td><td>Localized errors in KK/RU; nothing sent</td><td class="pass">Pass</td></tr>
+  <tr><td>TC-08</td><td>Form sending</td><td>Success message; e-mail arrives</td><td class="pass">Pass</td></tr>
+  <tr><td>TC-09</td><td>Error handling (offline)</td><td>Localized offline message + LinkedIn/GitHub fallback; page does not break</td><td class="pass">Pass</td></tr>
+  <tr><td>TC-10</td><td>Keyboard accessibility</td><td>Skip link first; every control reachable with visible focus</td><td class="pass">Pass</td></tr>
+  <tr><td>TC-11</td><td>Accessibility audit</td><td>Lighthouse Accessibility ≥ 90; localized alt</td><td class="pass">Pass (100)</td></tr>
+  <tr><td>TC-12</td><td>Responsive layouts</td><td>320 / 390 / 768 / 1440 px without horizontal scroll; burger menu; vertical stepper</td><td class="pass">Pass</td></tr>
+  <tr><td>TC-13</td><td>Browser compatibility</td><td>Chrome and Safari identical behaviour; Kazakh letters render</td><td class="pass">Pass</td></tr>
+  <tr><td>TC-14</td><td>Deployed-site checks</td><td>HTTPS; every language; all assets 200; live form e-mail; privacy statement</td><td class="pass">Pass</td></tr>
+</table>
+<p><b>Automated suite</b> (<code>node --test tests/site-checks.test.mjs</code>, no dependencies): <span class="pass">16/16 pass</span> — AT-01 locale key parity · AT-02 every key exists and is non-empty · AT-03 no untranslated strings · AT-04 Kazakh letters · AT-05 document basics · AT-06 skip link and landmarks · AT-07 alt/width/height · AT-08 labels · AT-09 anchors · AT-10 no missing files · AT-11 safe external links · AT-12 no <code>innerHTML</code>/<code>eval</code>/inline handlers · AT-13 no ID/phone/IIN/e-mail published · AT-14 HTTPS redirect + CSP in <code>.htaccess</code> · AT-15 language-resolution unit tests · AT-16 form-validation unit tests.</p>
+<div class="two">
+  {{FIG:03-node-tests.png|Fig. T6-1 Automated suite: 16/16 pass}}
+  {{FIG:02-local-form-errors-ru.png|Fig. T6-2 Localized validation errors (AC-06)}}
+</div>
+
+<h3>7.3 Static validation and performance</h3>
+<table>
+  <tr><th>Check</th><th>Result</th></tr>
+  <tr><td>W3C Nu HTML Checker</td><td>First run: 1 error — <code>autocomplete</code> on a checkbox honeypot (D-09, not caught by automated tests). After fix: <span class="pass">0 errors, 0 warnings</span>. Earlier, two markup issues were fixed while preparing validation (D-07 <code>role="tabpanel"</code> on <code>article</code>; D-08 redundant <code>role="list"</code>).</td></tr>
+  <tr><td>W3C CSS Validator</td><td><span class="pass">0 errors</span>, 20 warnings (vendor prefixes such as <code>-webkit-backdrop-filter</code>, expected)</td></tr>
+  <tr><td>Lighthouse local (mobile)</td><td>Performance <b>95</b> · Accessibility <b>100</b> · Best Practices <b>100</b> · SEO <b>100</b></td></tr>
+  <tr><td>Lighthouse live (mobile / desktop)</td><td>Performance <b>72–76</b> / <b>88</b> · Accessibility <b>100</b> · Best Practices <b>100</b> · SEO not scorable on the live host. Every live run reported the host's anti-bot redirect chain (<code>/?i=1 → /?i=2 → /?i=3</code>) and ≈1 070 ms document latency; disabling "Clear storage" did not remove it; one run was redirected to the host's <code>cookies.html</code> page and was discarded as invalid. Code quality is evidenced by the local audit; the gap is a hosting limitation.</td></tr>
+</table>
+<div class="two">
+  {{FIG:03-w3c-html.png|Fig. T6-3 W3C HTML: no errors after D-09}}
+  {{FIG:03-lighthouse-local.png|Fig. T6-4 Lighthouse local: 95/100/100/100}}
+</div>
+
+<h3>7.4 Manual user testing with another person</h3>
+<p>A friend not involved in the project tested the <b>live site on their own smartphone</b> ({{PEER_DATE}}). The site felt "cohesive, clear and honest for a student project"; navigation, KK/RU/EN switching (Kazakh letters correct), the lightbox and contact options (form, LinkedIn, GitHub) worked without blocking problems. The tester described the form as contacting "by email", which shows the form was understood as a direct contact channel. The tester asked for the site to be "a bit more beautiful and dynamic", recorded as <b>PT-01</b> and fixed with staggered entrance animations, an ink-sweep accent on the name, staggered card reveals and a zoom hint on gallery images, all disabled under <code>prefers-reduced-motion</code> and forced colours, with the h1 and portrait not faded to protect LCP (commit <code>0360111</code>). Protocol: <code>docs/07-peer-test.md</code>.</p>
+
+<h3>7.5 Defects log (summary)</h3>
+<table>
+  <tr><th>ID</th><th>Found by</th><th>Severity</th><th>Defect</th><th>Correction</th></tr>
+  <tr><td>D-01</td><td>Author</td><td>High</td><td>Lightbox overlay covered the site (<code>display</code> overrode <code>[hidden]</code>)</td><td><code>[hidden]</code> rule with priority</td></tr>
+  <tr><td>D-02</td><td>Author</td><td>Medium</td><td>CSS reset selector typo</td><td>Fixed selector</td></tr>
+  <tr><td>D-03</td><td>Author</td><td>Low (UX)</td><td>Static journey list</td><td>Interactive stepper</td></tr>
+  <tr><td>D-04</td><td>Author (fact check)</td><td>High</td><td>AI-fabricated biographical claim</td><td>Verified text only</td></tr>
+  <tr><td>D-05</td><td>Author (translation review)</td><td>Medium</td><td>Untranslated labels in RU</td><td>All strings in dictionaries + AT-03</td></tr>
+  <tr><td>D-06</td><td>Automated browser check</td><td>Low</td><td>2 px horizontal scroll at 320 px</td><td>Narrower portrait, <code>overflow-x: clip</code></td></tr>
+  <tr><td>D-07, D-08</td><td>Author (W3C prep)</td><td>Low</td><td>Invalid ARIA role placement; redundant roles</td><td>Valid markup</td></tr>
+  <tr><td>D-09</td><td>W3C validator</td><td>Low</td><td><code>autocomplete</code> on checkbox</td><td>Attribute removed</td></tr>
+  <tr><td>D-10</td><td>FTP upload log</td><td>High (blocked release)</td><td><code>index.html</code>, <code>styles.css</code> rejected with 451. Hypothesis "inline data: URIs" was tested and disproved; a binary-search upload script showed 14 403 B passed and 14 404 B (one extra blank line) failed. Root cause: host rejects text uploads &gt; ~14 KB over FTPS</td><td>Plain-FTP upload of the two files; FTP password rotated; data: URIs replaced by files and removed from CSP</td></tr>
+  <tr><td>PT-01</td><td>Peer tester</td><td>Low (UX)</td><td>"More beautiful and dynamic"</td><td>Accessible micro-interactions</td></tr>
+  <tr><td>CR-01/03/05</td><td>Agentic review</td><td>Low–Medium</td><td>See §8.3</td><td>Fixed</td></tr>
+</table>
+
+<h3>7.6 Security and dependability review</h3>
+<table>
+  <tr><th style="width:20%">Area</th><th>Implementation and verification</th></tr>
+  <tr><td>HTTPS</td><td>Automatic free-subdomain certificate; <code>.htaccess</code> 301 rule (X-Forwarded-Proto aware); live document served over https; CSP, <code>nosniff</code>, <code>X-Frame-Options: DENY</code>, Referrer-Policy and Permissions-Policy configured. {{HEADERS_RESULT}}</td></tr>
+  <tr><td>Input validation</td><td>Client-side length/format validation with localized messages; <code>maxlength</code> attributes; honeypot; 12 s timeout with <code>AbortController</code>; Web3Forms validates server-side.</td></tr>
+  <tr><td>XSS / injection</td><td>All dynamic text via <code>textContent</code>; translated attributes limited to an allow-list; no <code>innerHTML</code>, <code>eval</code> or inline handlers (AT-12); CSP <code>script-src 'self'</code>, <code>img-src 'self'</code>.</td></tr>
+  <tr><td>Secret handling</td><td>No secrets in the repository; Web3Forms key is a public client key by design; FTP password typed interactively (<code>read -s</code>), never stored, rotated after plain-FTP use.</td></tr>
+  <tr><td>Authentication</td><td>Not used — no private content, so no login (a fake login would add risk without value).</td></tr>
+  <tr><td>Graceful failure</td><td>If dictionaries fail to load, inline English remains; offline/failed form shows alternatives; <code>replaceState</code> and <code>localStorage</code> wrapped in try/catch (CR-05); <code>prefers-reduced-motion</code> respected.</td></tr>
+  <tr><td>Backup of source files</td><td>Git history on GitHub (tag <code>v1.0.0</code>), local working copy, original photos kept offline; the deployed folder mirrors <code>htdocs/</code> 1:1 and can be re-uploaded in minutes.</td></tr>
+</table>
+
+<!-- ============ 8. T7 ============ -->
+<h2>8. T7 — Repository, AI workflow &amp; agentic review</h2>
+<h3>8.1 Repository</h3>
+<p>Public GitHub repository with {{COMMIT_COUNT}} commits using Conventional Commit messages that cite task and defect IDs (e.g. <code>docs(T1): add requirements baseline…</code>, <code>fix(deploy): root cause of 451 = FTPS size limit… (D-10)</code>). Structure: <code>htdocs/</code> (exactly what is deployed), <code>docs/</code> (requirements, privacy, design, UML sources, checkpoints, defects, tests, peer test, review decisions, AI evidence), <code>prototype/bolt-v1/</code>, <code>tests/</code>, <code>screenshots/</code>, <code>README.md</code>, <code>AGENTS.md</code>, <code>LICENSE</code>, <code>THIRD_PARTY_LICENSES.md</code>. Requirements and design were committed before any generated code (Fig. T7-1).</p>
+{{FIG:00-git-log-docs.png|Fig. T7-1 Documentation committed before code generation}}
+<h3>8.2 AI workflow and context engineering</h3>
+<p>Prompts supplied requirements with stable IDs, the repository map, constraints, the relevant files and an output contract instead of vague requests. For the review, a single bundle (<code>review-bundle.txt</code>: repository map, AGENTS.md, requirements, design and numbered source files) was attached for a different model, so that findings could be checked line by line. Every AI output was verified by tests, validators, browser checks or manual reading before acceptance.</p>
+{{AI_TABLE}}
+<h3>8.3 Agentic code review (read-only) — decisions</h3>
+<p>Tool: <b>Gemini</b>, given the review bundle and a read-only instruction to review against requirements, security, accessibility (WCAG 2.1 AA) and maintainability, in a table with severity, file:line, evidence and suggested fix. Every important finding was verified against the code before deciding (<code>docs/08-review-decisions.md</code>).</p>
+<table>
+  <tr><th>ID</th><th>Finding (short)</th><th>Decision</th><th>Reason and evidence</th></tr>
+  <tr><td>CR-03</td><td>Unsafe direct read of <code>botcheck</code></td><td class="pass">Accepted</td><td>Optional chaining guard <code>?.checked</code>; verified with grep; tests 16/16.</td></tr>
+  <tr><td>CR-05</td><td><code>history.replaceState</code> can throw in sandboxed contexts</td><td class="pass">Accepted</td><td>Wrapped in try/catch so language switching never aborts.</td></tr>
+  <tr><td>CR-08</td><td>Verify CSP/headers and HTTPS redirect on the live host</td><td class="pass">Accepted</td><td>Performed in deployment (§7.6, §9.2); limitations recorded honestly.</td></tr>
+  <tr><td>CR-01</td><td>"High": <code>navigator.onLine</code> misses failures; fallback not reset</td><td class="warn">Corrected</td><td>Partly wrong: real network failures are already caught by <code>catch</code>. Valid part accepted: fallback is now hidden at the start of each submit. Severity lowered High → Low.</td></tr>
+  <tr><td>CR-02</td><td><code>aria-hidden</code> container around the honeypot checkbox</td><td>Rejected</td><td>The checkbox has <code>tabindex="-1"</code> and is off-screen, so it is not keyboard-reachable (the documented fix in axe-core's <i>aria-hidden-focus</i> rule); Lighthouse Accessibility = 100.</td></tr>
+  <tr><td>CR-04, CR-06, CR-07</td><td>Form metadata; journey counter/panel tabindex; language-change re-rendering</td><td>Kept as is</td><td>Intentional or already handled (hidden panels are not focusable; counter and lightbox re-render on language change).</td></tr>
+</table>
+
+<!-- ============ 9. T8 ============ -->
+<h2>9. T8 — Deployment, launch evidence &amp; reflection</h2>
+<h3>9.1 Deployment</h3>
+<p>An InfinityFree account with the free subdomain <b>eleonora-tursynkul.freedev.app</b> was created. The contents of <code>htdocs/</code> (including the hidden <code>.htaccess</code>) were uploaded over FTP with a <code>curl</code> script (password entered interactively). Two files were rejected (D-10); the cause was isolated by binary search and resolved. SSL is provided automatically by the host for free subdomains, and the HTTPS version is used everywhere.</p>
+<h3>9.2 Launch evidence</h3>
+<table>
+  <tr><td style="width:30%">Public URL</td><td><a href="https://eleonora-tursynkul.freedev.app">https://eleonora-tursynkul.freedev.app</a> (also <code>?lang=kk</code>, <code>?lang=ru</code>, <code>?lang=en</code>)</td></tr>
+  <tr><td>Release</td><td>Tag <code>v1.0.0</code> → <code>{{RELEASE_COMMIT}}</code>, GitHub Release published</td></tr>
+  <tr><td>Final commit</td><td><code>{{FINAL_COMMIT}}</code></td></tr>
+  <tr><td>Launch date</td><td>2026-12-04</td></tr>
+  <tr><td>Hosted checks</td><td>All 16 page requests 200 (HTML, CSS, 3 JS, photos, icons, fonts, dictionary); every language; navigation; lightbox; live form e-mail received; mobile layout on a real phone; Lighthouse Accessibility/Best Practices 100</td></tr>
+</table>
+<div class="two">
+  {{FIG:04-live-network-all-200.png|Fig. T8-1 Live site: every asset 200 over HTTPS}}
+  {{FIG:04-live-form-success.png|Fig. T8-2 Live contact form success}}
+</div>
+<div class="two">
+  {{FIG:04-live-mobile-phone.png|Fig. T8-3 Live site on a real phone}}
+  {{FIG:04-github-release.png|Fig. T8-4 GitHub Release v1.0.0}}
+</div>
+<h3>9.3 Hosting limitations</h3>
+<ul>
+  <li>FTPS uploads of text files larger than ~14 KB are rejected (451); large files were uploaded over plain FTP and the password was rotated.</li>
+  <li>The host's anti-bot check (first-visit redirect, technical cookie, 856-byte challenge page) lowers live Lighthouse performance (72–88 vs 95 locally), prevents command-line verification of the 301 rule, and can make the first load slow at peak times.</li>
+  <li><code>www.</code> is not supported on InfinityFree free subdomains.</li>
+  <li>The contact form depends on the third-party Web3Forms service; when it is unavailable, visitors see LinkedIn/GitHub alternatives.</li>
+  <li>The privacy statement therefore says the site sets no cookies <i>of its own</i>.</li>
+</ul>
+
+<h3>9.4 Reflection ({{REFLECTION_WORDS}} words)</h3>
+{{REFLECTION}}
+
+<!-- ============ 10. CHECKPOINTS ============ -->
+<h2 class="page-break">10. Teacher supervision checkpoints log</h2>
+<div class="note"><b>Honesty note:</b> no separate teacher/TA sign-off sessions were recorded during this project. Each checkpoint was performed as a documented <b>self-checkpoint</b> against the criteria in the brief; all artifacts are in the repository for review at the defense, and any teacher feedback will be added to <code>docs/04-checkpoints-log.md</code>.</div>
+<table>
+  <tr><th>Checkpoint</th><th>Artifacts</th><th>Date</th><th>Teacher / TA feedback</th><th>Self-review finding</th><th>What changed afterwards</th></tr>
+  <tr><td>#01 Requirements approval</td><td>Scope, public/private content, stories, criteria, backlog (docs/01, docs/02)</td><td>2026-12-03</td><td>Not recorded</td><td>"Achievements" had no FR; photo metadata not covered</td><td>Requirements v0.2: FR-12; NFR-04 clarified (EXIF/GPS)</td></tr>
+  <tr><td>#02 Design approval</td><td>Sitemap, wireframes, UML, architecture, multilingual plan (docs/03, .mmd)</td><td>2026-12-03</td><td>Not recorded</td><td>Static journey did not meet the interactive-timeline goal</td><td>FR-03 → ARIA-tabs stepper; US-09/AC-13</td></tr>
+  <tr><td>#03 Prototype review</td><td>Bolt v1, local version, repository structure, risks R-01…R-07</td><td>2026-12-04</td><td>Not recorded</td><td>D-01, D-02, D-04 (R-01 occurred), D-05</td><td>Production refactor; all fixed</td></tr>
+  <tr><td>#04 Quality review</td><td>Traceability, executed tests, defects, agentic review, corrections</td><td>2026-12-04</td><td>Not recorded</td><td>D-07…D-09; CR-01…CR-08; PT-01</td><td>Markup fixes; 3 accepted, 1 corrected, 1 rejected; micro-interactions</td></tr>
+  <tr><td>#05 Launch review</td><td>Public URL, final evidence, reflection, short demonstration</td><td>2026-12-04/05</td><td>Not recorded</td><td>D-10; host performance limits</td><td>Plain-FTP upload + password rotation; stricter CSP; limitations documented; v1.0.0</td></tr>
+</table>
+
+<!-- ============ APPENDIX ============ -->
+<h2 class="page-break">11. Appendix: screenshot evidence</h2>
+<p class="small">All files from <code>screenshots/</code> in the repository, in file-name order (00 = design, 01 = Bolt v1, 02 = refined build, 03 = testing &amp; review, 04 = deployment).</p>
+<div class="gallery">
+{{GALLERY}}
+</div>
+</body>
+</html>
