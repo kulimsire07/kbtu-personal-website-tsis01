@@ -1,24 +1,22 @@
-# 07 — Peer Test Protocol & Observations (T6)
+# 07 — Manual User Testing with Another Person (T6)
 
-## Session metadata
-- Live URL tested: https://eleonora-tursynkul.freedev.app
-- Tester device & format: Mobile / desktop walkthrough with peer tester
-- Date: 2026-12-05
+- **Tester:** a friend (first name withheld) · not involved in the project
+- **Device / format:** the tester's own smartphone, live site https://eleonora-tursynkul.freedev.app
+- **Date:** [2026-12-04 or 2026-12-05 — correct if needed]
+- **Method:** the tester explored the live site on their own; observations were summarised by the author right after the session (per-task timings were not recorded).
 
-## Overall feedback
-- The peer tester reviewed the live site and expressed strong satisfaction with the overall result, praising the clean visual presentation, clear structure, and smooth user experience.
-- Tester noted that the site feels well-organized, cohesive, and authentic for a student portfolio project, with easy navigation across sections and smooth language switching.
-- Following the micro-interactions update (PT-01), the tester liked how the page feels lively and engaging while remaining readable and uncluttered.
-- Contact note: when referring to reaching out "by email", the tester meant contacting through the site's contact form (alongside LinkedIn and GitHub), as no raw email address is published on the page; the contact options were clear and easy to understand.
+## Observations
+| Area | Result | Observation |
+|---|---|---|
+| First impression / clarity | ✅ | The site felt "cohesive, clear and honest for a student project". |
+| Navigation between sections | ✅ | Moved between sections without help. |
+| Language switching ҚАЗ / РУС / ENG | ✅ | Switching worked; Kazakh letters displayed correctly. |
+| Lightbox (artwork) | ✅ | Opened and closed without problems. |
+| Contact options | ✅ | Found the form, LinkedIn and GitHub. Initially described it as contacting "by email"; the site has no public e-mail, so the form was perceived as e-mail contact (acceptable, no change needed). |
+| Visual feel | ⚠️ | Asked for the site to be "a bit more beautiful and dynamic" → PT-01. |
+| Blocking problems | None | No task blocked the tester. |
 
-## Tasks P-1..P-5 (recorded observations)
-- P-1 (First impression & clarity): Immediately understood who the site belongs to, her KBTU Information Systems background, and the main sections without confusion.
-- P-2 (Language switching): Switched between Kazakh (ҚАЗ), Russian (РУС), and English (ENG) smoothly; translations and Kazakh characters rendered properly.
-- P-3 (Projects, achievements, creative): Navigated through sections and viewed the gallery/lightbox smoothly; the "Poetry & songwriting" card was intentionally omitted/removed per author choice.
-- P-4 (Contact & links): Located the contact form and GitHub / LinkedIn links easily and understood how to reach out.
-- P-5 (Visual feel & responsiveness): Liked the layout, mobile adaptability, and subtle micro-interactions (PT-01); no blocking usability issues or broken elements were found.
-
-## Peer Feedback & Changes Log
-| ID | Feedback summary | Severity | Action / Change | Commit |
+## Defects and corrections from this session
+| ID | Feedback | Severity | Correction | Commit |
 |---|---|---|---|---|
-| PT-01 | "more beautiful and dynamic" | Low | micro-interactions added | 0360111 |
+| PT-01 | "more beautiful and dynamic" | Low (UX) | Hero entrance animation, ink-sweep on the name, staggered card reveals, zoom hint on gallery; disabled under reduced motion | 0360111 |
