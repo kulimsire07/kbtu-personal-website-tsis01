@@ -10,3 +10,4 @@
 | D-06 | v1.0 refinement · mobile 320 px | Automated browser check | Low | Decorative frame behind the portrait caused 2 px horizontal scroll at 320 px. | Narrower portrait on phones + `overflow-x: clip` on body. | Fixed (v1.0) |
 | D-07 | v1.0 refinement · index.html | Author (W3C preparation) | Low | `role="tabpanel"` was placed on `<article>`, which ARIA in HTML does not allow (validator error). | Journey panels changed to `<div role="tabpanel">`. | Fixed |
 | D-08 | v1.0 refinement · index.html | Author (W3C preparation) | Low | Redundant `role="list"` on `<ul>` (validator warning). | Attribute removed; list styling moved to classes. | Fixed |
+| D-09 | v1.0 · index.html line 336 | W3C Nu HTML Checker | Low | `autocomplete="off"` on the honeypot `<input type="checkbox">`: the attribute is only allowed on text-like input types (1 validator error). Not caught by the automated tests. | Attribute removed; HTML re-validated with 0 errors. | Fixed |
