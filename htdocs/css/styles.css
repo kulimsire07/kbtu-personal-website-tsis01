@@ -488,7 +488,7 @@ html.no-scroll { overflow: hidden; }
   .gallery__btn::after {
     content: ""; position: absolute; right: .75rem; bottom: .75rem;
     width: 40px; height: 40px; border-radius: 50%;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239A3412' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7'/%3E%3C/svg%3E") center / 18px no-repeat, rgba(250, 248, 245, .92);
+    background: url("../assets/zoom.svg") center / 18px no-repeat, rgba(250, 248, 245, .92);
     opacity: 0; transform: translateY(6px); transition: opacity .3s, transform .3s var(--ease);
   }
   .gallery__btn:hover::after, .gallery__btn:focus-visible::after { opacity: 1; transform: none; }
