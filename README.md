@@ -3,7 +3,7 @@
 A trilingual (Kazakh · Russian · English) personal website built through a documented vibe-coding workflow:
 requirements → design → Bolt.new prototype → refinement → testing → agentic review → launch.
 
-- **Live site:** https://eleonora-tursynkul.freedev.app
+- **Live site:** https://eleonora-tursynkul.freedev.app (verified 2026-12-04, HTTPS)
 - **Hosting:** InfinityFree free subdomain (static files in `htdocs/`)
 - **Vibe-coding platform:** Bolt.new (free plan), first version saved in `prototype/bolt-v1/`
 
