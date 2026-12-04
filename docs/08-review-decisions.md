@@ -36,4 +36,4 @@
 - **Decision:** Accept verifying header delivery and HTTPS 301 redirect on live hosting during deployment.
 
 ## Peer Test Note
-- Live external peer tester was not available during this session; observations are documented from code review, automated checks (`16/16` pass), W3C/Lighthouse validation, and self-testing.
+- Task-based peer test performed on the live site; see docs/07-peer-test.md.

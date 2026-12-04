@@ -24,7 +24,7 @@ Result: ☐ (paste the summary line, e.g. "# pass 16 / # fail 0") · Evidence: `
 | TC-11 | Accessibility audit | AC-09, NFR-02 | Lighthouse (Mobile) → Accessibility; inspect an image `alt` in ҚАЗ. | Accessibility ≥ 90; alt text is in the selected language. | ✅ | 03-lighthouse-local.png |
 | TC-12 | Responsive layout | AC-10, NFR-01 | DevTools device mode: 320 px, iPhone 12 Pro (390), iPad (768), desktop 1440. | No horizontal scroll; burger menu on phones; Journey vertical on phones; readable text. | ✅ | 03-tc12-mobile.png |
 | TC-13 | Browser compatibility | NFR-09 | Open the site in Chrome and Safari (and Safari on an iPhone if available). | Same layout and behaviour; fonts and Kazakh letters render. | ✅ | 03-tc13-safari.png |
-| TC-14 | Deployed-site checks | AC-11, AC-12, NFR-08 | Open `http://eleonora-tursynkul.freedev.app`; check every language, all photos, the form and the privacy statement on the live site. | Redirects to `https://`; padlock shown; Kazakh letters correct; no missing assets; privacy statement visible. | ☐ (Phase 4) | 04-live-https.png |
+| TC-14 | Deployed-site checks | AC-11, AC-12, NFR-08 | Open `http://eleonora-tursynkul.freedev.app`; check every language, all photos, the form and the privacy statement on the live site. | Redirects to `https://`; padlock shown; Kazakh letters correct; no missing assets; privacy statement visible. | ✅ Pass (2026-12-04, live) | 04-live-https.png |
 
 ## C. Static validation & quality 
 | Check | Tool | Result | Evidence |
