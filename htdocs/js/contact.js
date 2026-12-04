@@ -76,9 +76,10 @@ function init() {
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (sending) return;
+    fallback.hidden = true;
 
     // Honeypot: real people never tick the hidden box. Pretend success, send nothing.
-    if (form.elements.namedItem('botcheck').checked) {
+    if (Boolean(form.elements.namedItem('botcheck')?.checked)) {
       setStatus('contact.success', 'success');
       form.reset();
       return;

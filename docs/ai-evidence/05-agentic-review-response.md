@@ -1,16 +1,16 @@
 # Exchange 05 — Agentic code review (read-only)
-Tool / model: <WRITE HERE> · Date: 2026-12-04
+Tool / model: Gemini · Date: 2026-12-04
 Prompt: 05-agentic-review-prompt.md · Attachment: review-bundle.txt
 
 ## Response
-cd ~/Desktop/kbtu-personal-website-tsis01
-{
-  echo "# Exchange 05 — Agentic code review (read-only)"
-  echo "Tool / model: <WRITE HERE> · Date: $(date '+%Y-%m-%d')"
-  echo "Prompt: 05-agentic-review-prompt.md · Attachment: review-bundle.txt"
-  echo
-  echo "## Response"
-  pbpaste
-} > docs/ai-evidence/05-agentic-review-response.md
-git add -A && git commit -m "test(T6/T7): manual test results, validators, peer test, agentic review output" && git push
-open -a TextEdit docs/ai-evidence/05-agentic-review-response.md
+
+| ID | Severity | File:line | Finding | Evidence (quote max 3 lines) | Suggested fix (short) | Related requirement |
+|---|---|---|---|---|---|---|
+| CR-01 | High | htdocs/js/contact.js:97-101 | Relying solely on navigator.onLine misses captive portals, flaky networks, or server/DNS failures, while contact.errorSend is only reached on exceptions. Also if navigator.onLine is false, fallback.hidden is shown, which is good, but fetch could fail even when navigator.onLine is true—which is handled in catch (line 129), whereas if navigator.onLine is false on a subsequent retry after going online, fallback.hidden is not reset to true on submit start. | if (!navigator.onLine) { setStatus('contact.offline', 'error'); fallback.hidden = false; | Hide fallback at the start of submit (fallback.hidden = true) before checking offline/sending. | FR-09, AC-07 |
+| CR-02 | Medium | htdocs/index.html:334-337 | Honeypot <input type="checkbox" id="cf-botcheck"> is inside <div class="form__hp" aria-hidden="true">, and aria-hidden="true" on an ancestor of a focusable/form control (tabindex="-1", still reachable via script or form.elements) can cause screen-reader/accessibility ambiguity; more importantly, if a bot submits via POST/fetch or disables JS, the honeypot is client-only and tabindex="-1" is fine, but aria-hidden="true" on a container holding a form control is an anti-pattern. | <div class="form__hp" aria-hidden="true"> | Move aria-hidden="true" off the container or use a visually hidden label/field without aria-hidden="true" on interactive controls. | FR-09, NFR-02 |
+| CR-03 | Medium | htdocs/index.html:336 | Invalid HTML attribute usage and missing guard on form.elements.namedItem('botcheck') in contact.js:81. | if (form.elements.namedItem('botcheck').checked) { | Guard with optional chaining Boolean(form.elements.namedItem('botcheck')?.checked) and keep checkbox markup valid. | FR-09, NFR-06 |
+| CR-04 | Medium | htdocs/js/contact.js:111-118 | from_name is hardcoded to 'eleonora-tursynkul.freedev.app' and subject is hardcoded in English. | subject: 'New message from personal website', from_name: 'eleonora-tursynkul.freedev.app', | Keep as-is if intentional, or derive from_name from window.location.hostname with fallback. | FR-09, NFR-06 |
+| CR-05 | Medium | htdocs/js/i18n.js:107-110 | Calling window.history.replaceState with url.searchParams.set('lang', code) can throw in restricted sandboxed origins if not wrapped in try/catch (needs verification). | const url = new URL(window.location.href); url.searchParams.set('lang', code); window.history.replaceState(window.history.state, '', url); | Wrap history.replaceState in try/catch for sandboxed contexts (needs verification). | FR-02, AC-02, NFR-07 |
+| CR-06 | Low | htdocs/js/nav.js:101-103 & htdocs/locales/{en,kk,ru}.json | Journey counter initial text before JS and tabindex="0" on panels. | <div class="journey__panel" role="tabpanel" id="jpanel-1" aria-labelledby="jtab-1" tabindex="0"> | Keep tabindex="0" on active panel or rely on hidden attribute. | FR-03, AC-13, NFR-02 |
+| CR-07 | Low | htdocs/js/nav.js:169-170 | Lightbox copies currentSrc/src and alt from thumbnail img element. | img.src = source.currentSrc || source.src; img.alt = source.alt; | Keep i18n language sync via onLanguageChange. | FR-07, AC-05, AC-09 |
+| CR-08 | Low | htdocs/.htaccess:28-34 | Content-Security-Policy and security headers configuration for Apache / InfinityFree. | Header always set Content-Security-Policy ... | Verify on live InfinityFree hosting whether mod_headers is active and HTTPS 301 redirect works. | NFR-05, AC-11 |

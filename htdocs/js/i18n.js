@@ -106,7 +106,7 @@ export async function setLanguage(lang, { persist = true, updateUrl = true } = {
   if (updateUrl) {
     const url = new URL(window.location.href);
     url.searchParams.set('lang', code);
-    window.history.replaceState(window.history.state, '', url); // no reload → scroll position kept
+    try { window.history.replaceState(window.history.state, '', url); } catch { /* restricted origin */ }
   }
   listeners.forEach((fn) => fn(code));
   return code;
