@@ -134,11 +134,11 @@ const sections = EX.map(e => {
 }).join('\n');
 const evidence = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>03_AI_Evidence — Tursynkul Eleonora</title>
 <style>@page{size:A4;margin:15mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-sizing:border-box}
-body{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;font-size:10pt;line-height:1.45;color:#18181B;margin:0}
-h1,h2,h3{font-family:Georgia,serif}h1{font-size:22pt;margin:0 0 4pt}h2{font-size:15pt;border-bottom:2px solid #9A3412;padding-bottom:3pt;margin-top:0}
-h3{font-size:10pt;color:#7C2D12;margin:10pt 0 4pt}.ex{break-before:page}table{width:100%;border-collapse:collapse;font-size:8.6pt;margin:6pt 0}
+body{font-family: "Times New Roman", Times, serif;font-size:10pt;line-height:1.45;color:#18181B;margin:0}
+h1,h2,h3{font-family: Arial, "Helvetica Neue", sans-serif}h1{font-size:22pt;margin:0 0 4pt}h2{font-size:15pt;border-bottom:2px solid #1F3A5F;padding-bottom:3pt;margin-top:0}
+h3{font-size:10pt;color:#1F3A5F;margin:10pt 0 4pt}.ex{break-before:page}table{width:100%;border-collapse:collapse;font-size:8.6pt;margin:6pt 0}
 th,td{border:1px solid #E0D8CC;padding:3pt 5pt;vertical-align:top;text-align:left}th{background:#F3EEE7}td:first-child{width:22%;color:#52525B}
-.wrap{white-space:pre-wrap;word-break:break-word;font-family:Menlo,Consolas,monospace;font-size:7.6pt;line-height:1.3;background:#FAF8F5;border:1px solid #E7E1D8;border-radius:5px;padding:7pt}
+.wrap{white-space:pre-wrap;word-break:break-word;font-family:Menlo,Consolas,monospace;font-size:7.6pt;line-height:1.3;background:#F7F8FA;border:1px solid #D9DEE5;border-radius:5px;padding:7pt}
 .small{font-size:8.5pt;color:#52525B}.warn{color:#B45309;font-weight:600}.rec td:first-child{width:auto;color:#18181B}</style></head><body>
 <h1>03_AI_Evidence</h1><p>Software Engineering — TSIS #01 — Tursynkul Eleonora (${esc(ID)})<br>Vibe-coding platform: <b>Bolt.new</b> (free plan) · other tools: Claude (Claude Opus 5.5), Gemini<br>Repository: github.com/kulimsire07/kbtu-personal-website-tsis01 · final commit <code>${FINAL_SHORT}</code></p>
 <h2 style="margin-top:14pt">AI-use record (overview)</h2><div class="rec">${aiTable()}</div>
