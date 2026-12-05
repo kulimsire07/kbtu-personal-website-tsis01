@@ -210,7 +210,7 @@ function initLightbox() {
 /* ---------- Optional media: hide gracefully if a file is missing ---------- */
 function initMediaFallback() {
   const hide = (el) => {
-    const box = el.matches('.book__portrait, .sticker') ? el : (el.closest('[data-video]') || el.closest('figure') || el);
+    const box = el.matches('.book__portrait, .sticker, .book__cover img') ? el : (el.closest('[data-video]') || el.closest('figure') || el);
     box.hidden = true;
   };
   document.querySelectorAll('img').forEach((img) => {
