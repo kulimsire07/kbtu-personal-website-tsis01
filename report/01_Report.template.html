@@ -52,7 +52,7 @@
     <tr><td>Programme</td><td>Information Systems, KBTU (course: Software Engineering, Tue 16:00–19:00)</td></tr>
     <tr><td>Public HTTPS URL</td><td><a href="https://eleonora-tursynkul.freedev.app">https://eleonora-tursynkul.freedev.app</a></td></tr>
     <tr><td>Repository (02_Source)</td><td><a href="https://github.com/kulimsire07/kbtu-personal-website-tsis01">github.com/kulimsire07/kbtu-personal-website-tsis01</a></td></tr>
-    <tr><td>Release tag</td><td><code>v1.0.0</code> → commit <code>{{RELEASE_COMMIT}}</code></td></tr>
+    <tr><td>Releases</td><td><code>v1.0.0</code> (first launch) · <code>{{RELEASE_TAG}}</code> → commit <code>{{RELEASE_COMMIT}}</code> (submitted release)</td></tr>
     <tr><td>Final commit identifier</td><td><code>{{FINAL_COMMIT}}</code></td></tr>
     <tr><td>Commits in repository</td><td>{{COMMIT_COUNT}}</td></tr>
     <tr><td>Vibe-coding platform</td><td><strong>Bolt.new</strong> (free plan, no subscription purchased)</td></tr>
@@ -82,7 +82,7 @@
 
 <!-- ============ 1. OVERVIEW ============ -->
 <h2>1. Overview &amp; Definition of Done</h2>
-<p>The project is a single-page, static, trilingual (Kazakh / Russian / English) personal website built through a documented engineering process: requirements and design were written and committed <em>before</em> any code was generated; a first version was vibe-coded in <strong>Bolt.new</strong>; the output was inspected, refactored and tested; an independent AI agent reviewed the code; and the release was deployed to an InfinityFree HTTPS subdomain and tagged <code>v1.0.0</code>.</p>
+<p>The project is a single-page, static, trilingual (Kazakh / Russian / English) personal website built through a documented engineering process: requirements and design were written and committed <em>before</em> any code was generated; a first version was vibe-coded in <strong>Bolt.new</strong>; the output was inspected, refactored and tested; an independent AI agent reviewed the code; and the release was deployed to an InfinityFree HTTPS subdomain and tagged <code>v1.0.0</code>. After teacher feedback that the site needs one consistent theme, the site was rebuilt in a second iteration as an original <b>"Scrapbook Collage"</b> with new content (work experience, skills &amp; certifications, bookshelf, playlist, school photos) and released as <code>{{RELEASE_TAG}}</code>.</p>
 <table>
   <tr><th>Definition of Done (from the brief)</th><th>Status</th><th>Evidence</th></tr>
   <tr><td>Public website opens through HTTPS, no broken essential links or missing assets</td><td class="pass">Met</td><td>All requests 200 on the live site (Fig. 04-live-network); AT-09/AT-10</td></tr>
@@ -110,14 +110,14 @@
   <tr><th>ID</th><th>Risk</th><th>L</th><th>I</th><th>Mitigation</th><th>Outcome</th></tr>
   <tr><td>R-01</td><td>AI-generated text contains fabricated claims</td><td>H</td><td>H</td><td>Line-by-line fact check</td><td class="warn">Occurred (D-04), fixed</td></tr>
   <tr><td>R-02</td><td>KK/RU translation unnatural or wrong</td><td>M</td><td>H</td><td>Author review + peer check</td><td>Untranslated labels found (D-05), fixed</td></tr>
-  <tr><td>R-03</td><td>InfinityFree outage / unreachable</td><td>M</td><td>M</td><td>GitHub + local backup; document</td><td class="warn">Upload limit (D-10) and slow/anti-bot host, documented</td></tr>
+  <tr><td>R-03</td><td>InfinityFree outage / unreachable</td><td>M</td><td>M</td><td>GitHub + local backup; document</td><td class="warn">Upload limit (D-10), broken remote files (D-13) and slow/anti-bot host, documented</td></tr>
   <tr><td>R-04</td><td>Contact-form spam</td><td>M</td><td>L</td><td>Honeypot + Web3Forms filtering</td><td>Implemented</td></tr>
   <tr><td>R-05</td><td>Bolt.new free tokens exhausted</td><td>M</td><td>M</td><td>One well-specified prompt; export v1 at once</td><td>Did not occur</td></tr>
   <tr><td>R-06</td><td>Oversharing personal data</td><td>L</td><td>H</td><td>Public/private/omitted classification</td><td>Mitigated, EXIF/GPS removed</td></tr>
   <tr><td>R-07</td><td>Large photos slow on mobile</td><td>M</td><td>M</td><td>Resize, width/height, lazy loading</td><td>Implemented</td></tr>
 </table>
 
-<h3>2.3 Functional requirements (12)</h3>
+<h3>2.3 Functional requirements (15)</h3>
 <table>
   <tr><th style="width:9%">ID</th><th>Requirement</th></tr>
   <tr><td>FR-01</td><td>Hero shows full name, role ("Information Systems student at KBTU"), short introduction and portrait.</td></tr>
@@ -132,9 +132,12 @@
   <tr><td>FR-10</td><td>Footer with GitHub and LinkedIn links and a short privacy statement.</td></tr>
   <tr><td>FR-11</td><td>Navigation highlights the current section; reading-progress bar.</td></tr>
   <tr><td>FR-12</td><td><em>(added in v0.2)</em> Achievements &amp; milestones: IELTS; admission with a grant to the Architecture programme at CEU Cardenal Herrera University (Spain); Binom School graduation; project roles.</td></tr>
+  <tr><td>FR-13</td><td><em>(v0.4)</em> Work experience: photographer's assistant at Vypusk.kz (March–June 2026); model for the online store nora.sttore with photos and short videos in phone frames that can be paused.</td></tr>
+  <tr><td>FR-14</td><td><em>(v0.4)</em> Skills &amp; certifications: tools and methods, plus Cisco Networking Academy course certificates and module achievements with issue dates.</td></tr>
+  <tr><td>FR-15</td><td><em>(v0.4)</em> Personal collage: bookshelf (incl. «Ұшқан ұя» by Bauyrzhan Momyshuly and Elif Shafak), playlist shown as spinning records linking to Spotify (no audio files hosted), drawings, riding and Binom School photos.</td></tr>
 </table>
 
-<h3>2.4 Non-functional requirements (9)</h3>
+<h3>2.4 Non-functional requirements (10)</h3>
 <table>
   <tr><th style="width:9%">ID</th><th style="width:17%">Category</th><th>Measurable requirement</th></tr>
   <tr><td>NFR-01</td><td>Responsiveness</td><td>Works from 320 px to 1920 px with no horizontal scroll.</td></tr>
@@ -146,6 +149,7 @@
   <tr><td>NFR-07</td><td>Usability</td><td>Language changes in one click from any section, scroll position kept.</td></tr>
   <tr><td>NFR-08</td><td>Internationalisation</td><td>UTF-8, correct <code>&lt;html lang&gt;</code>, Kazakh letters render on the deployed site.</td></tr>
   <tr><td>NFR-09</td><td>Compatibility</td><td>Latest Chrome, Safari (macOS/iOS), Firefox.</td></tr>
+  <tr><td>NFR-10</td><td>Visual consistency</td><td><em>(v0.3)</em> One original visual theme applied to every section, without third-party characters or artwork.</td></tr>
 </table>
 
 <h3>2.5 User stories &amp; acceptance criteria (9 stories, 13 criteria)</h3>
@@ -179,7 +183,7 @@
   <tr><td>PBI-12</td><td>Release tag, report, demo</td><td>Must</td><td>3</td><td>T8</td></tr>
 </table>
 <p><b>Iteration 1 — Prototype (Dec 3–4):</b> PBI-01…05, working trilingual local version. <b>Iteration 2 — Quality (Dec 4):</b> PBI-06…09, 11, tested, reviewed and accessible. <b>Iteration 3 — Launch (Dec 4–5):</b> PBI-10, 12, public HTTPS release and evidence.</p>
-<div class="note"><b>Requirements change log.</b> v0.1 (2026-12-03): baseline before code generation. v0.2 (2026-12-04): FR-12 added (achievements were required but missing); FR-03 changed to an interactive stepper and US-09/AC-13 added (Bolt v1 produced a static list, D-03); NFR-04 clarified (EXIF/GPS removal). Changes after each checkpoint: §10.</div>
+<div class="note"><b>Requirements change log.</b> v0.1 (2026-12-03): baseline before code generation. v0.2 (2026-12-04): FR-12 added (achievements were required but missing); FR-03 changed to an interactive stepper and US-09/AC-13 added (Bolt v1 produced a static list, D-03); NFR-04 clarified (EXIF/GPS removal). v0.3 ({{THEME_DATE}}): <b>NFR-10 added</b> after teacher feedback — the whole site follows one consistent, original visual theme. Changes after each checkpoint: §10.</div>
 
 <!-- ============ 3. T2 ============ -->
 <h2>3. T2 — Content, privacy &amp; ethics</h2>
@@ -187,6 +191,7 @@
 <h3>3.1 Content inventory (all items exist in KK / RU / EN)</h3>
 <table>
   <tr><th>Item</th><th>KK/RU/EN</th><th>Source</th><th>Owner</th><th>Licence / permission</th></tr>
+  <tr><td>v2.0 photos: studio (Vypusk.kz), modelling photos and short videos (nora.sttore), Binom School, books, horse riding, drawings; stickers cut out from own photos</td><td>alt ✓✓✓</td><td>Author's photos; modelling media from the store</td><td>Author / nora.sttore</td><td>Store gave permission to publish; EXIF removed; no third parties identifiable; book photos show the author's own copies</td></tr>
   <tr><td>Texts: intro, journey, education, subjects, projects, achievements, plans, UI labels, validation messages, metadata</td><td>✓ ✓ ✓</td><td>Written by the author, AI-assisted drafting, reviewed</td><td>Eleonora Tursynkul</td><td>Own work</td></tr>
   <tr><td><code>assets/profile.jpg</code> graduation portrait</td><td>alt ✓✓✓</td><td>Personal photo taken by a classmate</td><td>Subject: the author</td><td>Classmate consented to portfolio publication; no third parties visible</td></tr>
   <tr><td><code>assets/art1.jpg</code> pencil still life; <code>art2.jpg</code> watercolour studies</td><td>alt ✓✓✓</td><td>Original artwork</td><td>Eleonora Tursynkul</td><td>Own work, all rights reserved</td></tr>
@@ -222,12 +227,13 @@
 <p class="small">Source: <code>docs/03-design.md</code>; editable Mermaid sources in <code>docs/diagrams/*.mmd</code>.</p>
 <h3>4.1 Sitemap</h3>
 <pre>index.html (?lang=kk|ru|en)
-├── #top          Hero (name, role, intro, portrait)
-├── #journey      Interactive Journey stepper (Atyrau → Astana → Almaty/KBTU → Master's)
-├── #education    Education (KBTU · Information Systems · Binom School · Atyrau gymnasium) + #subjects
-├── #projects     Projects (Koktem Park Hotel · RentLook)
-├── #achievements Achievements &amp; milestones
-├── #creative     Creative &amp; hobbies (gallery + lightbox, riding, reading)
+├── #top          Hero collage (name, role, taped portrait, hand-drawn labels, sticker)
+├── #about        About me (paper note with clip + polaroids)
+├── #journey      Interactive Journey stepper (+ Binom School photo strip)
+├── #education    Education + #subjects + #skills (tools, Cisco NetAcad certifications)
+├── #experience   Work experience (Vypusk.kz · nora.sttore phone-frame videos)
+├── #projects     Projects + #achievements
+├── #creative     Drawings · riding · playlist (spinning records) · bookshelf
 ├── #plans        Future plans
 ├── #contact      Contact form + GitHub / LinkedIn
 └── footer        Privacy statement · © · source link</pre>
@@ -285,9 +291,17 @@
   <tr><td>DD-02</td><td>Translations in JSON files loaded with <code>fetch</code></td><td>Inline JS object; three HTML copies</td><td>+ content separated from presentation, one structure for all languages · − needs HTTP (not <code>file://</code>), one request per language</td></tr>
   <tr><td>DD-03</td><td>Web3Forms AJAX contact form</td><td>PHP <code>mail()</code>, <code>mailto:</code> only</td><td>+ works on static hosting, no e-mail exposed · − third-party dependency, so an offline fallback is required</td></tr>
   <tr><td>DD-04</td><td>Single page with anchors</td><td>Multi-page site</td><td>+ language switch never loses position, simple navigation · − longer page, so progress bar and sticky nav</td></tr>
+  <tr><td>DD-06</td><td>One original "Scrapbook Collage" theme built from the author's own photos, art, books and music</td><td>Film-based theme (Inside Out); copying a reference design; generic minimal style</td><td>+ consistent, personal, copyright-safe, CSS-only · − many images/videos, so lazy loading, compressed media and play-on-visible videos with a pause button are required</td></tr>
+  <tr><td>DD-07</td><td>Evolve the same repository to v2.0 instead of restarting</td><td>Delete repository and start again</td><td>+ keeps the evidence trail (requirements before code, Bolt prototype, defects, tags, review) · − old design screenshots must be labelled as "before"</td></tr>
   <tr><td>DD-05</td><td>Images as separate files, no inline <code>data:</code> URIs</td><td>Inline SVG/base64 in CSS/HTML</td><td>+ stricter CSP (<code>img-src 'self'</code>), cacheable · − one extra request (zoom icon)</td></tr>
 </table>
-<p><b>Reuse &amp; licences:</b> Google Fonts (Inter, Playfair Display, PT Serif — OFL 1.1), Web3Forms API (terms of service), Vite only inside the non-deployed Bolt prototype (MIT). Code is MIT-licensed (<code>LICENSE</code>); photos and artwork are © the author.</p>
+<h3>4.5 Visual theme: "Scrapbook Collage" (teacher feedback, {{THEME_DATE}})</h3>
+<p>The teacher/TA pointed out that the site should follow <b>one consistent theme</b> instead of a generic "aesthetic" style. An animated-film theme (Inside Out) was considered and <b>rejected</b>: its characters, colour-coded memory orbs and look belong to Disney/Pixar, so a public site using them would contradict the copyright rules of T2. Instead, an <b>original theme built on the author's own life</b> was chosen. An intermediate "Artist's Sketchbook" variant was prototyped first; combining it with the author's own mood references, the final theme became a <b>personal Scrapbook Collage</b>: pink and sage paper bands with wavy edges, taped polaroids, a grid-paper note with a paper clip, hand-drawn arrows and labels, cut-out <b>stickers made from her own photos</b> (white outline via CSS <code>drop-shadow</code>), phone frames for her modelling videos, a bookshelf and spinning records for her playlist. Reference designs were used only as mood inspiration; none of their layouts, stickers, logos or artwork were copied. Everything is CSS plus small SVG files (paper grain, wave, arrow, clip, underline) and OFL fonts (Lora, Caveat, Inter; headings moved from Rubik to Lora in D-12). Accessibility was preserved: text contrast stays ≥ 4.5:1, form borders ≥ 3:1, decorative layers are hidden in forced-colours mode and motion respects <code>prefers-reduced-motion</code>.</p>
+<div class="two">
+  {{FIG:02-local-hero-en.png|Fig. T3-3 Before: generic editorial style (v1.0.0)}}
+  {{FIG:06-v2-desktop.png|Fig. T3-4 After: "Scrapbook Collage" theme ({{RELEASE_TAG}})}}
+</div>
+<p><b>Reuse &amp; licences:</b> Google Fonts (Inter, Lora, Caveat — OFL 1.1); playlist links point to Spotify search pages, no audio is hosted; NetAcad achievements are listed as text without Cisco logos, Web3Forms API (terms of service), Vite only inside the non-deployed Bolt prototype (MIT). Code is MIT-licensed (<code>LICENSE</code>); photos and artwork are © the author.</p>
 
 <!-- ============ 5. T4 ============ -->
 <h2>5. T4 — Vibe-coded implementation</h2>
@@ -317,7 +331,7 @@
 <!-- ============ 6. T5 ============ -->
 <h2>6. T5 — Three-language experience</h2>
 <p>Complete Kazakh, Russian and English versions exist for all essential content, navigation labels, buttons, alt texts, aria-labels, form placeholders, validation and status messages, the privacy statement, and the page title and meta description: <b>{{KEY_COUNT}} keys</b> in each of <code>kk.json</code>, <code>ru.json</code>, <code>en.json</code>. A switcher <b>ҚАЗ | РУС | ENG</b> (with <code>aria-pressed</code> and <code>lang</code> on each button) is visible on every screen in the sticky navigation; switching never reloads the page, so visitors do not get lost. Structure and terminology are identical across languages (e.g. the school is consistently "Binom School named after Alikhan Bokeikhan / Binom School имени Алихана Бокейхана / Әлихан Бөкейхан атындағы Binom School").</p>
-<p>The document is UTF-8, <code>&lt;html lang&gt;</code> is updated to <code>kk</code>, <code>ru</code> or <code>en</code>, and Kazakh-specific letters (ә ғ қ ң ө ұ ү і) were verified on the deployed site (Fig. T5-1). Because Playfair Display may lack some Kazakh glyphs, PT Serif is declared as a per-glyph fallback. Automated checks AT-01 (identical key sets), AT-02 (no missing/empty keys), AT-03 (no untranslated English copies) and AT-04 (Kazakh letters present) prevent regressions.</p>
+<p>The document is UTF-8, <code>&lt;html lang&gt;</code> is updated to <code>kk</code>, <code>ru</code> or <code>en</code>, and Kazakh-specific letters (ә ғ қ ң ө ұ ү і) were verified on the deployed site (Fig. T5-1). Headings use Lora and body text Inter, both with Kazakh Cyrillic support; the handwriting font Caveat is used only for short labels. Automated checks AT-01 (identical key sets), AT-02 (no missing/empty keys), AT-03 (no untranslated English copies) and AT-04 (Kazakh letters present) prevent regressions.</p>
 <p><b>Translation review:</b> {{TRANSLATION_REVIEW}}</p>
 <div class="two">
   {{FIG:04-live-kk.png|Fig. T5-1 Live site in Kazakh (deployed-site character check)}}
@@ -375,11 +389,16 @@
   <tr><td>W3C Nu HTML Checker</td><td>First run: 1 error — <code>autocomplete</code> on a checkbox honeypot (D-09, not caught by automated tests). After fix: <span class="pass">0 errors, 0 warnings</span>. Earlier, two markup issues were fixed while preparing validation (D-07 <code>role="tabpanel"</code> on <code>article</code>; D-08 redundant <code>role="list"</code>).</td></tr>
   <tr><td>W3C CSS Validator</td><td><span class="pass">0 errors</span>, 20 warnings (vendor prefixes such as <code>-webkit-backdrop-filter</code>, expected)</td></tr>
   <tr><td>Lighthouse local (mobile)</td><td>Performance <b>95</b> · Accessibility <b>100</b> · Best Practices <b>100</b> · SEO <b>100</b></td></tr>
+  <tr><td><b>v2.0 re-check</b> ({{RELEASE_TAG}}, {{THEME_DATE}})</td><td>W3C HTML <span class="pass">0 errors, 0 warnings</span> · W3C CSS <span class="pass">0 errors</span>, 54 warnings · Lighthouse local (mobile) Performance <b>92</b> · Accessibility <b>100</b> · Best Practices <b>100</b> · SEO <b>100</b> · <code>node --test</code> 16/16. The new sections (videos, stickers, 3D books, records) cost 3 Performance points against v1 and kept the other scores at 100.</td></tr>
   <tr><td>Lighthouse live (mobile / desktop)</td><td>Performance <b>72–76</b> / <b>88</b> · Accessibility <b>100</b> · Best Practices <b>100</b> · SEO not scorable on the live host. Every live run reported the host's anti-bot redirect chain (<code>/?i=1 → /?i=2 → /?i=3</code>) and ≈1 070 ms document latency; disabling "Clear storage" did not remove it; one run was redirected to the host's <code>cookies.html</code> page and was discarded as invalid. Code quality is evidenced by the local audit; the gap is a hosting limitation.</td></tr>
 </table>
 <div class="two">
   {{FIG:03-w3c-html.png|Fig. T6-3 W3C HTML: no errors after D-09}}
   {{FIG:03-lighthouse-local.png|Fig. T6-4 Lighthouse local: 95/100/100/100}}
+</div>
+<div class="two">
+  {{FIG:06-v2-w3c-html.png|Fig. T6-5 v2.0: W3C HTML, no errors or warnings}}
+  {{FIG:06-v2-lighthouse-local.png|Fig. T6-6 v2.0: Lighthouse local 92/100/100/100}}
 </div>
 
 <h3>7.4 Manual user testing with another person</h3>
@@ -397,7 +416,11 @@
   <tr><td>D-07, D-08</td><td>Author (W3C prep)</td><td>Low</td><td>Invalid ARIA role placement; redundant roles</td><td>Valid markup</td></tr>
   <tr><td>D-09</td><td>W3C validator</td><td>Low</td><td><code>autocomplete</code> on checkbox</td><td>Attribute removed</td></tr>
   <tr><td>D-10</td><td>FTP upload log</td><td>High (blocked release)</td><td><code>index.html</code>, <code>styles.css</code> rejected with 451. Hypothesis "inline data: URIs" was tested and disproved; a binary-search upload script showed 14 403 B passed and 14 404 B (one extra blank line) failed. Root cause: host rejects text uploads &gt; ~14 KB over FTPS</td><td>Plain-FTP upload of the two files; FTP password rotated; data: URIs replaced by files and removed from CSP</td></tr>
+  <tr><td>CF-01</td><td>Teacher/TA (checkpoint)</td><td>Medium</td><td>No consistent theme</td><td>Original "Scrapbook Collage" theme + new sections (NFR-10, FR-13…FR-15, DD-06)</td></tr>
   <tr><td>PT-01</td><td>Peer tester</td><td>Low (UX)</td><td>"More beautiful and dynamic"</td><td>Accessible micro-interactions</td></tr>
+  <tr><td>D-11</td><td>Author (local server log)</td><td>Medium</td><td>After the v2 update the browser reused old CSS/JS from cache (no request for <code>styles.css</code> in the log); the host cached CSS/JS for 7 days, so returning visitors would see the old design</td><td>Versioned URLs (<code>?v=…</code>); CSS/JS/JSON revalidated on every visit; AT-10 ignores query strings</td></tr>
+  <tr><td>D-12</td><td>Author (screenshot review)</td><td>Low</td><td>Book covers showed "Author/Title" placeholders and broken-image icons; heading font off-theme; stickers covered photos</td><td>Locales fetched with <code>cache: 'no-cache'</code>; absent images removed (no 404s); headings → Lora; stickers moved; real book titles</td></tr>
+  <tr><td>D-13</td><td>FTP upload log + server listing</td><td>Medium</td><td>Four assets always failed with FTP 553; the remote listing showed leftovers of interrupted FTPS uploads with permissions <code>----------</code> and 0 B (one cut at 32 768 B)</td><td>Broken remote files deleted (<code>DELE</code>) and re-uploaded; listing confirmed <code>-rw-r--r--</code> and full sizes</td></tr>
   <tr><td>CR-01/03/05</td><td>Agentic review</td><td>Low–Medium</td><td>See §8.3</td><td>Fixed</td></tr>
 </table>
 
@@ -410,7 +433,7 @@
   <tr><td>Secret handling</td><td>No secrets in the repository; Web3Forms key is a public client key by design; FTP password typed interactively (<code>read -s</code>), never stored, rotated after plain-FTP use.</td></tr>
   <tr><td>Authentication</td><td>Not used — no private content, so no login (a fake login would add risk without value).</td></tr>
   <tr><td>Graceful failure</td><td>If dictionaries fail to load, inline English remains; offline/failed form shows alternatives; <code>replaceState</code> and <code>localStorage</code> wrapped in try/catch (CR-05); <code>prefers-reduced-motion</code> respected.</td></tr>
-  <tr><td>Backup of source files</td><td>Git history on GitHub (tag <code>v1.0.0</code>), local working copy, original photos kept offline; the deployed folder mirrors <code>htdocs/</code> 1:1 and can be re-uploaded in minutes.</td></tr>
+  <tr><td>Backup of source files</td><td>Git history on GitHub (tags <code>v1.0.0</code>, <code>{{RELEASE_TAG}}</code>), local working copy, original photos kept offline; the deployed folder mirrors <code>htdocs/</code> 1:1 and can be re-uploaded in minutes.</td></tr>
 </table>
 
 <!-- ============ 8. T7 ============ -->
@@ -436,11 +459,11 @@
 <!-- ============ 9. T8 ============ -->
 <h2>9. T8 — Deployment, launch evidence &amp; reflection</h2>
 <h3>9.1 Deployment</h3>
-<p>An InfinityFree account with the free subdomain <b>eleonora-tursynkul.freedev.app</b> was created. The contents of <code>htdocs/</code> (including the hidden <code>.htaccess</code>) were uploaded over FTP with a <code>curl</code> script (password entered interactively). Two files were rejected (D-10); the cause was isolated by binary search and resolved. SSL is provided automatically by the host for free subdomains, and the HTTPS version is used everywhere.</p>
+<p>An InfinityFree account with the free subdomain <b>eleonora-tursynkul.freedev.app</b> was created. The contents of <code>htdocs/</code> (including the hidden <code>.htaccess</code>) were uploaded over FTP with a <code>curl</code> script (password entered interactively). Two files were rejected (D-10); the cause was isolated by binary search and resolved. For the v2.0 release the whole folder was uploaded again; four images failed with FTP 553 because broken leftovers of earlier interrupted uploads could not be overwritten (D-13). They were found by listing the remote folder, deleted and re-uploaded, and the FTP password was rotated again. SSL is provided automatically by the host for free subdomains, and the HTTPS version is used everywhere.</p>
 <h3>9.2 Launch evidence</h3>
 <table>
   <tr><td style="width:30%">Public URL</td><td><a href="https://eleonora-tursynkul.freedev.app">https://eleonora-tursynkul.freedev.app</a> (also <code>?lang=kk</code>, <code>?lang=ru</code>, <code>?lang=en</code>)</td></tr>
-  <tr><td>Release</td><td>Tag <code>v1.0.0</code> → <code>{{RELEASE_COMMIT}}</code>, GitHub Release published</td></tr>
+  <tr><td>Release</td><td><code>v1.0.0</code> (launch, 2026-12-04) and <code>{{RELEASE_TAG}}</code> → <code>{{RELEASE_COMMIT}}</code> (Scrapbook Collage theme)</td></tr>
   <tr><td>Final commit</td><td><code>{{FINAL_COMMIT}}</code></td></tr>
   <tr><td>Launch date</td><td>2026-12-04</td></tr>
   <tr><td>Hosted checks</td><td>All 16 page requests 200 (HTML, CSS, 3 JS, photos, icons, fonts, dictionary); every language; navigation; lightbox; live form e-mail received; mobile layout on a real phone; Lighthouse Accessibility/Best Practices 100</td></tr>
@@ -452,6 +475,10 @@
 <div class="two">
   {{FIG:04-live-mobile-phone.png|Fig. T8-3 Live site on a real phone}}
   {{FIG:04-github-release.png|Fig. T8-4 GitHub Release v1.0.0}}
+</div>
+<div class="two">
+  {{FIG:06-v2-desktop.png|Fig. T8-5 Live site after v2.0 (desktop)}}
+  {{FIG:07-release-v2.png|Fig. T8-6 GitHub Release v2.0.0}}
 </div>
 <h3>9.3 Hosting limitations</h3>
 <ul>
@@ -467,19 +494,19 @@
 
 <!-- ============ 10. CHECKPOINTS ============ -->
 <h2 class="page-break">10. Teacher supervision checkpoints log</h2>
-<div class="note"><b>Honesty note:</b> no separate teacher/TA sign-off sessions were recorded during this project. Each checkpoint was performed as a documented <b>self-checkpoint</b> against the criteria in the brief; all artifacts are in the repository for review at the defense, and any teacher feedback will be added to <code>docs/04-checkpoints-log.md</code>.</div>
+<div class="note"><b>Honesty note:</b> apart from the theme feedback at checkpoint #02, no separate teacher/TA sign-off sessions were recorded during this project. Each checkpoint was performed as a documented <b>self-checkpoint</b> against the criteria in the brief; all artifacts are in the repository for review at the defense, and any teacher feedback will be added to <code>docs/04-checkpoints-log.md</code>.</div>
 <table>
   <tr><th>Checkpoint</th><th>Artifacts</th><th>Date</th><th>Teacher / TA feedback</th><th>Self-review finding</th><th>What changed afterwards</th></tr>
   <tr><td>#01 Requirements approval</td><td>Scope, public/private content, stories, criteria, backlog (docs/01, docs/02)</td><td>2026-12-03</td><td>Not recorded</td><td>"Achievements" had no FR; photo metadata not covered</td><td>Requirements v0.2: FR-12; NFR-04 clarified (EXIF/GPS)</td></tr>
-  <tr><td>#02 Design approval</td><td>Sitemap, wireframes, UML, architecture, multilingual plan (docs/03, .mmd)</td><td>2026-12-03</td><td>Not recorded</td><td>Static journey did not meet the interactive-timeline goal</td><td>FR-03 → ARIA-tabs stepper; US-09/AC-13</td></tr>
+  <tr><td>#02 Design approval</td><td>Sitemap, wireframes, UML, architecture, multilingual plan (docs/03, .mmd)</td><td>2026-12-03 · {{THEME_DATE}}</td><td><b>{{THEME_DATE}}: the site must follow one consistent theme</b> (reported by the author)</td><td>Static journey did not meet the interactive-timeline goal; style was generic</td><td>FR-03 → ARIA-tabs stepper; v0.3/v0.4: NFR-10, FR-13…FR-15, original "Scrapbook Collage" theme (DD-06, DD-07); film theme rejected for copyright</td></tr>
   <tr><td>#03 Prototype review</td><td>Bolt v1, local version, repository structure, risks R-01…R-07</td><td>2026-12-04</td><td>Not recorded</td><td>D-01, D-02, D-04 (R-01 occurred), D-05</td><td>Production refactor; all fixed</td></tr>
   <tr><td>#04 Quality review</td><td>Traceability, executed tests, defects, agentic review, corrections</td><td>2026-12-04</td><td>Not recorded</td><td>D-07…D-09; CR-01…CR-08; PT-01</td><td>Markup fixes; 3 accepted, 1 corrected, 1 rejected; micro-interactions</td></tr>
-  <tr><td>#05 Launch review</td><td>Public URL, final evidence, reflection, short demonstration</td><td>2026-12-04/05</td><td>Not recorded</td><td>D-10; host performance limits</td><td>Plain-FTP upload + password rotation; stricter CSP; limitations documented; v1.0.0</td></tr>
+  <tr><td>#05 Launch review</td><td>Public URL, final evidence, reflection, short demonstration</td><td>2026-12-04/05</td><td>Not recorded</td><td>D-10; host performance limits; after v2: D-11…D-13</td><td>Plain-FTP upload + password rotation; stricter CSP; limitations documented; v1.0.0; v2 cache, visual and upload fixes; re-check (W3C 0 errors, Lighthouse 92/100/100/100); v2.0.0</td></tr>
 </table>
 
 <!-- ============ APPENDIX ============ -->
 <h2 class="page-break">11. Appendix: screenshot evidence</h2>
-<p class="small">All files from <code>screenshots/</code> in the repository, in file-name order (00 = design, 01 = Bolt v1, 02 = refined build, 03 = testing &amp; review, 04 = deployment).</p>
+<p class="small">All files from <code>screenshots/</code> in the repository, in file-name order (00 = design, 01 = Bolt v1, 02 = refined build, 03 = testing &amp; review, 04 = deployment, 06 = v2.0 theme and re-checks, 07 = v2.0 release).</p>
 <div class="gallery">
 {{GALLERY}}
 </div>

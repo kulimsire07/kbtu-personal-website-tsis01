@@ -18,11 +18,12 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 const FINAL = git('rev-parse HEAD');
 const FINAL_SHORT = git('rev-parse --short HEAD');
 const FINAL_DATE = git('log -1 --format=%cd --date=format:%Y-%m-%d\\ %H:%M');
-const RELEASE = git('rev-list -n 1 --abbrev-commit v1.0.0');
+const TAG = git('describe --tags --abbrev=0');
+const RELEASE = git(`rev-list -n 1 --abbrev-commit ${TAG}`);
 const COUNT = git('rev-list --count HEAD');
 const BUILD_DATE = new Date().toISOString().slice(0, 16).replace('T', ' ') + ' UTC';
 const KEY_COUNT = Object.keys(JSON.parse(readFileSync(join(REPO, 'htdocs/locales/en.json'), 'utf8'))).length;
-const htdocsChangedAfterTag = git('diff --name-only v1.0.0 HEAD -- htdocs');
+const htdocsChangedAfterTag = git(`diff --name-only ${TAG} HEAD -- htdocs`);
 
 const ID = process.env.STUDENT_ID || '[student ID]';
 const TRANSLATION = (process.env.TRANSLATION || 'y').toLowerCase().startsWith('y')
@@ -35,6 +36,7 @@ const HEADERS_RESULT = H.startsWith('y')
     ? 'On the live site these headers were <b>not</b> present in the HTML response: the free host does not pass <code>mod_headers</code> directives through its front proxy. This is recorded as a hosting limitation; XSS protection still relies on <code>textContent</code>, the attribute allow-list and safe links.'
     : 'Delivery of these headers on the live host could not be confirmed from outside because the host answers command-line clients with its anti-bot page; recorded as a hosting limitation.';
 const PEER_DATE = process.env.PEER_DATE || '2026-12-04';
+const THEME_DATE = process.env.THEME_DATE || '2026-12-05';
 
 // ---------- AI exchanges (record required by the brief) ----------
 const EX = [
@@ -74,6 +76,12 @@ const EX = [
     problems: 'First hypothesis (inline data: URIs trigger a filter) was disproved by the data.',
     changes: 'D-10 resolved; CSP img-src tightened; FTP password changed.',
     verify: 'Uploads succeeded; every live asset returned 200.' },
+  { id: '08', stage: 'Refactoring (visual theme after teacher feedback)', tool: 'Claude (claude.ai) · Claude Opus 5.5', date: '2026-12-05',
+    prompt: 'Teacher feedback: the site needs one theme; request to redo it in an animated-film style (Inside Out).',
+    used: 'Original "Scrapbook Collage" (v2.0): new structure (about, skills & certifications, experience, bookshelf, playlist), stickers, phone-frame videos, media-prep script.',
+    problems: 'The requested film theme would use Disney/Pixar IP (copyright, T2); a tilted-card style conflicted with the reveal transform; after the update the browser showed the old design from cache (D-11); placeholder book texts, heading font and sticker positions (D-12); FTP 553 on four files (D-13).',
+    changes: 'Film theme rejected with reason; same repository evolved to v2.0 instead of restarting; optional media handled gracefully; versioned CSS/JS URLs and revalidating headers; Lora headings; drawn book covers; broken remote files deleted and re-uploaded.',
+    verify: 'Server log (D-11), remote FTP listing (D-13); node --test 16/16; W3C HTML 0 errors / 0 warnings, CSS 0 errors; Lighthouse local 92/100/100/100; desktop/mobile screenshots; live re-deployment; tag v2.0.0.' },
   { id: '07', stage: 'Supplementary: applying review fixes', tool: 'Gemini', date: '2026-12-04',
     prompt: 'Apply accepted/corrected review fixes and record decisions (summary; original chat not preserved verbatim).',
     used: 'Three code edits (CR-01, CR-03, CR-05) and docs/08-review-decisions.md.',
@@ -95,7 +103,7 @@ report = report.replace(/\{\{FIG:([^|}]+)\|([^}]+)\}\}/g, (m, file, cap) => {
 });
 const REFLECTION = [
   "My first prompt to Bolt.new was long and specific: it listed requirement IDs, hard constraints and all of my real content. I expected that this would be enough to get a nearly finished website. It was not. The first version looked convincing, but when I inspected it line by line I found five problems. A dark lightbox overlay covered the whole page because a CSS display rule overrode the hidden attribute. The CSS reset contained a typo. The journey was a static list. Two labels were left in English on the Russian page. Most importantly, the AI had invented a sentence about my school years in Atyrau that I never wrote. This changed how I worked: from that moment I treated every generated line as a draft that must be proven, not as a result.",
-  "Between the first prompt and the launch, the website changed in structure more than in appearance. All text moved into three JSON dictionaries with identical keys, so a missing translation now fails an automated test instead of silently reaching visitors. The journey became a keyboard-accessible stepper. Achievements were added after I noticed that the brief required them and my baseline did not, so the requirements themselves evolved to version 0.2. Feedback from a friend who tested the live site on a phone led to small, accessible animations.",
+  "Between the first prompt and the launch, the website changed in structure more than in appearance. All text moved into three JSON dictionaries with identical keys, so a missing translation now fails an automated test instead of silently reaching visitors. The journey became a keyboard-accessible stepper. Achievements were added after I noticed that the brief required them and my baseline did not, so the requirements themselves evolved to version 0.2. Feedback from a friend who tested the live site on a phone led to small, accessible animations. Finally, my teacher pointed out that the site needed one consistent theme. My first idea was the cartoon Inside Out, but its characters and visual style belong to Pixar, which would break my own copyright rules, so I chose a theme from my own life: the whole website became my personal scrapbook: polaroids, paper notes, stickers cut from my own photos, my books, my playlist and my work experience.",
   "I verified the work in layers. Sixteen automated checks cover translations, accessibility markup, safe links, privacy and two units of JavaScript logic. Fourteen manual test cases covered navigation, languages, forms, error handling, layouts and browsers. The W3C validator found an error that my tests missed, which showed me that one kind of check is never enough. An independent agent reviewed the code; I accepted three suggestions, corrected one that was partly wrong and rejected one with evidence from Lighthouse and the axe-core rule.",
   "Deployment taught me the most about engineering. Two files were rejected by the FTP server with error 451. My first hypothesis, that inline data URIs triggered a security filter, was wrong. Instead of guessing further, I wrote a binary-search upload script and found that one extra blank line made the upload fail, so the cause was file size over FTPS, not content. Using plain FTP solved it, and I changed my password afterwards because the credentials had travelled unencrypted.",
   "Some limitations remain. The free host adds an anti-bot redirect, so live Lighthouse performance is 72 to 88 instead of 95 locally, and the 301 redirect cannot be observed from outside. The contact form depends on a third-party service, and no teacher checkpoint sessions were recorded, so I documented self-checkpoints honestly.",
@@ -104,7 +112,7 @@ const REFLECTION = [
 const words = REFLECTION.join(' ').split(/\s+/).filter(Boolean).length;
 const values = {
   REPO_URL: pathToFileURL(REPO + '/').href, STUDENT_ID: esc(ID), FINAL_COMMIT: `${FINAL} (${FINAL_DATE})`,
-  RELEASE_COMMIT: RELEASE, COMMIT_COUNT: COUNT, BUILD_DATE, KEY_COUNT, TRANSLATION_REVIEW: TRANSLATION,
+  RELEASE_COMMIT: RELEASE, RELEASE_TAG: TAG, THEME_DATE: esc(THEME_DATE), COMMIT_COUNT: COUNT, BUILD_DATE, KEY_COUNT, TRANSLATION_REVIEW: TRANSLATION,
   HEADERS_RESULT, PEER_DATE: esc(PEER_DATE), AI_TABLE: aiTable(), REFLECTION_WORDS: words,
   REFLECTION: REFLECTION.map(p => `<p>${esc(p)}</p>`).join('\n'),
   GALLERY: shots.map(f => `<figure><img src="screenshots/${f}" alt="${f}"><figcaption>${f}</figcaption></figure>`).join('\n'),
@@ -134,7 +142,7 @@ th,td{border:1px solid #E0D8CC;padding:3pt 5pt;vertical-align:top;text-align:lef
 .small{font-size:8.5pt;color:#52525B}.warn{color:#B45309;font-weight:600}.rec td:first-child{width:auto;color:#18181B}</style></head><body>
 <h1>03_AI_Evidence</h1><p>Software Engineering — TSIS #01 — Tursynkul Eleonora (${esc(ID)})<br>Vibe-coding platform: <b>Bolt.new</b> (free plan) · other tools: Claude (Claude Opus 5.5), Gemini<br>Repository: github.com/kulimsire07/kbtu-personal-website-tsis01 · final commit <code>${FINAL_SHORT}</code></p>
 <h2 style="margin-top:14pt">AI-use record (overview)</h2><div class="rec">${aiTable()}</div>
-<p class="small">Exchanges 01–06 cover planning, implementation, refactoring, testing, review and debugging with exact prompts and complete responses. Exchange 07 is supplementary and marked as a summary because the original chat was not preserved verbatim.</p>
+<p class="small">Exchanges 01–06 and 08 cover planning, implementation, refactoring, testing, review, debugging and the theme redesign with exact prompts and complete responses. Exchange 07 is supplementary and marked as a summary because the original chat was not preserved verbatim.</p>
 ${sections}</body></html>`;
 writeFileSync(join(OUT, '03_AI_Evidence.html'), evidence);
 
@@ -148,7 +156,7 @@ PUBLIC HTTPS URL
 
 SOURCE (02_Source)
   Repository: https://github.com/kulimsire07/kbtu-personal-website-tsis01
-  Release tag: v1.0.0 (commit ${RELEASE})
+  Releases: v1.0.0 (first launch, 2026-12-04); submitted release ${TAG} (commit ${RELEASE})
   Final commit identifier: ${FINAL} (${FINAL_DATE})
   Launch date: 2026-12-04
 
@@ -179,8 +187,8 @@ writeFileSync(join(OUT, '04_Demo.txt'), demo);
 
 // ---------- summary ----------
 console.log(`\n📦 Output folder: ${OUT}`);
-console.log(`   final commit ${FINAL_SHORT} · release v1.0.0 = ${RELEASE} · ${COUNT} commits · reflection ${words} words`);
+console.log(`   final commit ${FINAL_SHORT} · release ${TAG} = ${RELEASE} · ${COUNT} commits · reflection ${words} words`);
 console.log(`   screenshots in appendix: ${shots.length}`);
 if (missing.length) console.log(`⚠️  Figures skipped (file not in screenshots/): ${missing.join(', ')}`);
 if (unfinished.length) console.log(`⚠️  AI evidence files still containing placeholders: ${unfinished.join(', ')}`);
-if (htdocsChangedAfterTag && htdocsChangedAfterTag !== 'n/a') console.log(`ℹ️  Website files changed after v1.0.0:\n${htdocsChangedAfterTag}`);
+if (htdocsChangedAfterTag && htdocsChangedAfterTag !== 'n/a') console.log(`ℹ️  Website files changed after ${TAG}:\n${htdocsChangedAfterTag}`);

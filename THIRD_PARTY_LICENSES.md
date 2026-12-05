@@ -3,7 +3,7 @@
 | Component | Used for | Source | Licence / terms |
 |---|---|---|---|
 | Inter (font) | Body text | Google Fonts, https://fonts.google.com/specimen/Inter | SIL Open Font License 1.1 |
-| Rubik (font) | Display headings (v2.0 collage theme, Kazakh Cyrillic support) | Google Fonts, https://fonts.google.com/specimen/Rubik | SIL Open Font License 1.1 |
+| Lora (font) | Display headings (v2.0 collage theme, Kazakh Cyrillic support) | Google Fonts, https://fonts.google.com/specimen/Lora | SIL Open Font License 1.1 |
 | Caveat (font) | Handwritten labels and captions | Google Fonts, https://fonts.google.com/specimen/Caveat | SIL Open Font License 1.1 |
 | Web3Forms | Delivering contact-form messages (external API) | https://web3forms.com | Web3Forms Terms of Service (free plan) |
 | GitHub and LinkedIn marks | Inline SVG icons on profile links | GitHub / LinkedIn brand assets | Used only to link to the author's own profiles |
