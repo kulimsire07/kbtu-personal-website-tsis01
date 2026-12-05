@@ -58,7 +58,7 @@ const EX = [
     problems: '2 px overflow at 320 px (D-06) found by an automated browser check; content later curated by the author.',
     changes: 'Author content review (e.g. removing the poetry card), photo orientation check.',
     verify: 'Headless-browser checks of language switching, stepper, lightbox and form; local preview in three languages.' },
-  { id: '04', stage: 'Testing', tool: 'Claude (claude.ai) · Claude Opus 5.5', date: '2026-12-04',
+  { id: '04', stage: 'Testing', tool: 'Claude (claude.ai) · Claude Opus 5.5 (plan, checks) + Gemini (help running the manual tests)', date: '2026-12-04',
     prompt: 'Request for automated checks, a manual test plan, validator steps, peer-test protocol and review preparation.',
     used: '16 automated checks, TC-01…TC-14 plan, peer-test protocol, review bundle and prompt.',
     problems: 'W3C error D-09 not covered by the tests; Node 22 needed an explicit test-file path.',
@@ -130,7 +130,7 @@ const sections = EX.map(e => {
     || '<p class="warn">No file found for this exchange.</p>';
   return `<section class="ex"><h2>Exchange ${e.id} — ${e.stage}</h2>
 <table><tr><td>Tool / model</td><td>${e.tool}</td></tr><tr><td>Date</td><td>${e.date}</td></tr><tr><td>Prompt summary</td><td>${e.prompt}</td></tr><tr><td>Output used</td><td>${e.used}</td></tr><tr><td>Problems found</td><td>${e.problems}</td></tr><tr><td>Changes made</td><td>${e.changes}</td></tr><tr><td>Verification sources</td><td>${e.verify}</td></tr></table>
-<p class="small">Exact prompt and complete response (verbatim from <code>docs/ai-evidence/</code>):</p>${body}</section>`;
+<p class="small">${['06','07','08'].includes(e.id) ? 'Summary, marked as such in the file (original conversation not preserved verbatim)' : 'Exact prompt and complete response (verbatim from <code>docs/ai-evidence/</code>)'}:</p>${body}</section>`;
 }).join('\n');
 const evidence = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>03_AI_Evidence — Tursynkul Eleonora</title>
 <style>@page{size:A4;margin:15mm}*{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-sizing:border-box}
@@ -142,7 +142,7 @@ th,td{border:1px solid #E0D8CC;padding:3pt 5pt;vertical-align:top;text-align:lef
 .small{font-size:8.5pt;color:#52525B}.warn{color:#B45309;font-weight:600}.rec td:first-child{width:auto;color:#18181B}</style></head><body>
 <h1>03_AI_Evidence</h1><p>Software Engineering — TSIS #01 — Tursynkul Eleonora (${esc(ID)})<br>Vibe-coding platform: <b>Bolt.new</b> (free plan) · other tools: Claude (Claude Opus 5.5), Gemini<br>Repository: github.com/kulimsire07/kbtu-personal-website-tsis01 · final commit <code>${FINAL_SHORT}</code></p>
 <h2 style="margin-top:14pt">AI-use record (overview)</h2><div class="rec">${aiTable()}</div>
-<p class="small">Exchanges 01–06 and 08 cover planning, implementation, refactoring, testing, review, debugging and the theme redesign with exact prompts and complete responses. Exchange 07 is supplementary and marked as a summary because the original chat was not preserved verbatim.</p>
+<p class="small">Exchanges 01–05 (planning, implementation, refactoring, testing, review) contain the exact prompts and complete responses. Exchanges 06 (debugging) and 08 (theme redesign) were long multi-turn conversations in Russian and are given as clearly marked summaries; Exchange 07 is supplementary and also marked as a summary because the original chat was not preserved verbatim.</p>
 ${sections}</body></html>`;
 writeFileSync(join(OUT, '03_AI_Evidence.html'), evidence);
 
@@ -169,6 +169,7 @@ TEST CREDENTIALS
 HOW TO CHECK QUICKLY
   1. Open the URL; switch ҚАЗ / РУС / ENG in the sticky header (scroll position is kept).
   2. Journey: click a stage or use the arrow keys. Gallery: click a drawing, press Escape.
+     Bookshelf: click a book to open it. Playlist: hover or tap a record. Videos: pause button.
   3. Contact: submit the empty form to see localized validation.
   4. Repository: node --test tests/site-checks.test.mjs  ->  16/16 pass.
 

@@ -1,5 +1,5 @@
 # Exchange 04 — Testing
-Tool: Gemini · Date: 2026-12-04
+Tool: Gemini (helped run the manual tests; the test plan, automated checks and validator steps came from Claude) · Date: 2026-12-04
 Stage: Testing (manual test plan TC-01..TC-13, static validators, Lighthouse, AI evidence)
 
 ## Prompt

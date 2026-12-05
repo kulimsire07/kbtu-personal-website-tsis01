@@ -191,12 +191,12 @@
 <h3>3.1 Content inventory (all items exist in KK / RU / EN)</h3>
 <table>
   <tr><th>Item</th><th>KK/RU/EN</th><th>Source</th><th>Owner</th><th>Licence / permission</th></tr>
-  <tr><td>v2.0 photos: studio (Vypusk.kz), modelling photos and short videos (nora.sttore), Binom School, books, horse riding, drawings; stickers cut out from own photos</td><td>alt ✓✓✓</td><td>Author's photos; modelling media from the store</td><td>Author / nora.sttore</td><td>Store gave permission to publish; EXIF removed; no third parties identifiable; book photos show the author's own copies</td></tr>
+  <tr><td>v2.0 photos: studio (Vypusk.kz), modelling photos and short videos (nora.sttore), Binom School, horse riding, drawings; books shown as CSS-drawn covers (no cover photos); stickers cut out from own photos</td><td>alt ✓✓✓</td><td>Author's photos; modelling media from the store</td><td>Author / nora.sttore</td><td>Store gave permission to publish; EXIF removed; no third parties identifiable</td></tr>
   <tr><td>Texts: intro, journey, education, subjects, projects, achievements, plans, UI labels, validation messages, metadata</td><td>✓ ✓ ✓</td><td>Written by the author, AI-assisted drafting, reviewed</td><td>Eleonora Tursynkul</td><td>Own work</td></tr>
   <tr><td><code>assets/profile.jpg</code> graduation portrait</td><td>alt ✓✓✓</td><td>Personal photo taken by a classmate</td><td>Subject: the author</td><td>Classmate consented to portfolio publication; no third parties visible</td></tr>
   <tr><td><code>assets/art1.jpg</code> pencil still life; <code>art2.jpg</code> watercolour studies</td><td>alt ✓✓✓</td><td>Original artwork</td><td>Eleonora Tursynkul</td><td>Own work, all rights reserved</td></tr>
   <tr><td><code>assets/horse.jpg</code> horseback riding</td><td>alt ✓✓✓</td><td>Personal photo</td><td>Subject: the author</td><td>No third parties visible</td></tr>
-  <tr><td>Fonts Inter, Playfair Display, PT Serif</td><td>—</td><td>Google Fonts</td><td>Font authors</td><td>SIL Open Font License 1.1</td></tr>
+  <tr><td>Fonts Inter, Lora, Caveat (v1.0 used Playfair Display and PT Serif)</td><td>—</td><td>Google Fonts</td><td>Font authors</td><td>SIL Open Font License 1.1</td></tr>
   <tr><td>Icons (favicon, zoom, GitHub/LinkedIn marks)</td><td>—</td><td>Own inline/SVG files; brand marks used only to link own profiles</td><td>Author / brand owners</td><td>Own work; brand guidelines</td></tr>
   <tr><td>Koktem Park Hotel repository link</td><td>✓✓✓</td><td>github.com/A1uaa/Hotel-Booking-System</td><td>Team project</td><td>Public repository</td></tr>
 </table>
@@ -299,7 +299,7 @@
 <p>The teacher/TA pointed out that the site should follow <b>one consistent theme</b> instead of a generic "aesthetic" style. An animated-film theme (Inside Out) was considered and <b>rejected</b>: its characters, colour-coded memory orbs and look belong to Disney/Pixar, so a public site using them would contradict the copyright rules of T2. Instead, an <b>original theme built on the author's own life</b> was chosen. An intermediate "Artist's Sketchbook" variant was prototyped first; combining it with the author's own mood references, the final theme became a <b>personal Scrapbook Collage</b>: pink and sage paper bands with wavy edges, taped polaroids, a grid-paper note with a paper clip, hand-drawn arrows and labels, cut-out <b>stickers made from her own photos</b> (white outline via CSS <code>drop-shadow</code>), phone frames for her modelling videos, a bookshelf and spinning records for her playlist. Reference designs were used only as mood inspiration; none of their layouts, stickers, logos or artwork were copied. Everything is CSS plus small SVG files (paper grain, wave, arrow, clip, underline) and OFL fonts (Lora, Caveat, Inter; headings moved from Rubik to Lora in D-12). Accessibility was preserved: text contrast stays ≥ 4.5:1, form borders ≥ 3:1, decorative layers are hidden in forced-colours mode and motion respects <code>prefers-reduced-motion</code>.</p>
 <div class="two">
   {{FIG:02-local-hero-en.png|Fig. T3-3 Before: generic editorial style (v1.0.0)}}
-  {{FIG:06-v2-desktop.png|Fig. T3-4 After: "Scrapbook Collage" theme ({{RELEASE_TAG}})}}
+  {{FIG:06-v2-desktop.png|Fig. T3-4 After: "Scrapbook Collage" theme (v2.0)}}
 </div>
 <p><b>Reuse &amp; licences:</b> Google Fonts (Inter, Lora, Caveat — OFL 1.1); playlist links point to Spotify search pages, no audio is hosted; NetAcad achievements are listed as text without Cisco logos, Web3Forms API (terms of service), Vite only inside the non-deployed Bolt prototype (MIT). Code is MIT-licensed (<code>LICENSE</code>); photos and artwork are © the author.</p>
 
@@ -320,7 +320,7 @@
   <tr><td>D-04</td><td><b>Fabricated claim</b> about Atyrau and drawing</td><td>Replaced with verified text only</td></tr>
   <tr><td>D-05</td><td>"2024–PRESENT", "NEXT" untranslated in RU</td><td>All labels moved into <code>locales/*.json</code>; AT-01/AT-03 guard against regressions</td></tr>
 </table>
-<p>Unused code, placeholder text, unnecessary packages and secrets were removed: the deployed release contains only 15 static files (HTML, CSS, 3 JS modules, 3 JSON dictionaries, 4 photos, 2 SVG icons, favicon, <code>.htaccess</code>); Vite stays only in the archived prototype; no API keys other than the public Web3Forms client key; no lorem ipsum.</p>
+<p>Unused code, placeholder text, unnecessary packages and secrets were removed: the v1.0.0 release contained only 15 static files; v2.0.0 contains 35 (adding the author's photos, two short compressed videos with posters, stickers and small decorative SVGs) (HTML, CSS, 3 JS modules, 3 JSON dictionaries, 4 photos, 2 SVG icons, favicon, <code>.htaccess</code>); Vite stays only in the archived prototype; no API keys other than the public Web3Forms client key; no lorem ipsum.</p>
 <h3>5.3 Code quality and separation of concerns</h3>
 <p>Semantic HTML (header / nav / main / section / footer, one h1, labelled form fields, figure/figcaption); maintainable CSS (tokens, BEM-like class names, mobile-first breakpoints, reduced-motion and forced-colours handling); ES6 modules with pure, testable functions (<code>resolveLang</code>, <code>format</code>, <code>validate</code>) exported for unit tests; all visible text in JSON dictionaries, so content is separated from presentation. <code>README.md</code> documents structure, commands and deployment; <code>AGENTS.md</code> documents scope, commands, conventions, hard privacy rules and acceptance criteria for AI agents.</p>
 <div class="two">
