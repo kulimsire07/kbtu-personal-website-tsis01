@@ -1,7 +1,10 @@
 /**
  * nav.js — navigation & micro-interactions
  * Mobile menu, active-section highlight, reading progress, scroll reveal,
- * interactive Journey stepper (FR-03) and accessible lightbox (FR-07, AC-05).
+ * interactive Journey stepper (FR-03), accessible lightbox (FR-07, AC-05),
+ * phone-frame videos with a pause control (FR-13, WCAG 2.2.2) and graceful
+ * handling of optional media that is not uploaded (stickers, videos),
+ * and books that open like a real cover (FR-15).
  */
 import { t, onLanguageChange } from './i18n.js';
 
@@ -204,9 +207,79 @@ function initLightbox() {
   });
 }
 
+/* ---------- Optional media: hide gracefully if a file is missing ---------- */
+function initMediaFallback() {
+  const hide = (el) => {
+    const box = el.matches('.book__portrait, .sticker') ? el : (el.closest('[data-video]') || el.closest('figure') || el);
+    box.hidden = true;
+  };
+  document.querySelectorAll('img').forEach((img) => {
+    if (img.complete && img.naturalWidth === 0 && img.getAttribute('src')) hide(img);
+    img.addEventListener('error', () => hide(img), { once: true });
+  });
+  document.querySelectorAll('video source').forEach((source) => {
+    source.addEventListener('error', () => hide(source.parentElement), { once: true });
+  });
+}
+
+/* ---------- Phone-frame videos: play when visible, always pausable ---------- */
+function initVideos() {
+  const frames = [...document.querySelectorAll('[data-video]')];
+  if (!frames.length) return;
+  const sync = (frame) => {
+    const video = frame.querySelector('video');
+    const btn = frame.querySelector('.phone__btn');
+    const playing = !video.paused;
+    btn.setAttribute('aria-pressed', String(playing));
+    btn.setAttribute('aria-label', t(playing ? 'video.pause' : 'video.play'));
+    btn.firstElementChild.textContent = playing ? '❚❚' : '▶';
+    frame.classList.toggle('is-playing', playing);
+  };
+  frames.forEach((frame) => {
+    const video = frame.querySelector('video');
+    const btn = frame.querySelector('.phone__btn');
+    frame.dataset.userPaused = 'false';
+    btn.addEventListener('click', () => {
+      if (video.paused) { frame.dataset.userPaused = 'false'; video.play().catch(() => {}); }
+      else { frame.dataset.userPaused = 'true'; video.pause(); }
+    });
+    video.addEventListener('play', () => sync(frame));
+    video.addEventListener('pause', () => sync(frame));
+    sync(frame);
+  });
+  onLanguageChange(() => frames.forEach(sync));
+  if (reduceMotion || !('IntersectionObserver' in window)) return; // no autoplay under reduced motion
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      const video = entry.target.querySelector('video');
+      if (entry.isIntersecting && entry.target.dataset.userPaused !== 'true') video.play().catch(() => {});
+      else if (!entry.isIntersecting) video.pause();
+    });
+  }, { threshold: 0.5 });
+  frames.forEach((frame) => observer.observe(frame));
+}
+
+/* ---------- Bookshelf: a book opens like a real cover (FR-15) ---------- */
+function initBooks() {
+  const covers = [...document.querySelectorAll('.book__cover')];
+  const label = (btn) => btn.setAttribute('aria-label', t(btn.getAttribute('aria-expanded') === 'true' ? 'books.close' : 'books.open'));
+  covers.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      btn.setAttribute('aria-expanded', String(open));
+      btn.closest('.book').classList.toggle('is-open', open);
+      label(btn);
+    });
+  });
+  onLanguageChange(() => covers.forEach(label));
+}
+
 initMenu();
 initScrollEffects();
 initActiveLink();
 initReveal();
 initJourney();
 initLightbox();
+initMediaFallback();
+initVideos();
+initBooks();

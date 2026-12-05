@@ -64,14 +64,18 @@ test('AT-06 · accessibility: skip link targets <main id="main"> and landmarks e
   for (const tag of ['<header', '<nav', '<footer']) assert.ok(html.includes(tag), `${tag} missing`);
 });
 
-test('AT-07 · accessibility: every <img> has alt, width and height; content images have localized alt (AC-09)', () => {
+test('AT-07 · accessibility: every <img> has alt, width and height; content images have localized alt; decorative stickers are hidden (AC-09)', () => {
   const imgs = [...html.matchAll(/<img\b[^>]*>/g)].map((m) => m[0]);
   assert.ok(imgs.length >= 4);
   for (const img of imgs) {
     assert.match(img, /\salt="/, `no alt: ${img}`);
-    if (!img.includes('lightbox__img')) {
-      assert.match(img, /\swidth="\d+"/, `no width: ${img}`);
-      assert.match(img, /\sheight="\d+"/, `no height: ${img}`);
+    if (img.includes('lightbox__img')) continue;
+    assert.match(img, /\swidth="\d+"/, `no width: ${img}`);
+    assert.match(img, /\sheight="\d+"/, `no height: ${img}`);
+    if (/class="sticker/.test(img)) {
+      assert.match(img, /alt=""/, `decorative sticker must have empty alt: ${img}`);
+      assert.match(img, /aria-hidden="true"/, `decorative sticker must be aria-hidden: ${img}`);
+    } else {
       assert.match(img, /data-i18n-attr="alt:/, `alt not localized: ${img}`);
     }
   }
@@ -86,10 +90,18 @@ test('AT-09 · links: in-page navigation anchors point to existing ids', () => {
   for (const [, target] of html.matchAll(/href="#([^"]+)"/g)) assert.ok(ids.has(target), `#${target} has no target`);
 });
 
-test('AT-10 · links: every local file referenced by HTML exists (no missing assets)', () => {
-  const refs = [...html.matchAll(/(?:src|href)="(?!https?:|#|data:|mailto:)([^"]+)"/g)].map((m) => m[1]);
-  for (const ref of refs) assert.ok(existsSync(join(SITE, ref)), `missing file: ${ref}`);
+test('AT-10 · links: every required local file referenced by HTML exists (optional media may be absent)', () => {
+  const tags = [...html.matchAll(/<(?:img|source|video|link|script|a)\b[^>]*>/g)].map((m) => m[0]);
+  const missingOptional = [];
+  for (const tag of tags) {
+    for (const [, attr, ref] of tag.matchAll(/\s(src|href|poster)="(?!https?:|#|data:|mailto:)([^"]+)"/g)) {
+      if (existsSync(join(SITE, ref))) continue;
+      if (/\sdata-optional/.test(tag)) { missingOptional.push(ref); continue; }
+      assert.fail(`missing file: ${ref} (${attr})`);
+    }
+  }
   for (const photo of ['profile', 'art1', 'art2', 'horse']) assert.ok(existsSync(join(SITE, `assets/${photo}.jpg`)), `${photo}.jpg missing`);
+  if (missingOptional.length) console.log(`   (optional media not uploaded yet: ${missingOptional.join(', ')})`);
 });
 
 test('AT-11 · security: external links open safely with rel="noopener noreferrer" (NFR-05, AC-04)', () => {

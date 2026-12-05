@@ -128,3 +128,9 @@ Changes after each teacher checkpoint are recorded in `docs/04-checkpoints-log.m
 
 **US-09** As a visitor, I want to explore my journey stage by stage, so that the story is easy to follow.
 - **AC-13** Given the Journey section, When I click a stage or press → / ← / Home / End on a focused stage, Then that stage becomes selected (`aria-selected="true"`), only its panel is shown, the progress line and the "Stage n of 4" counter update, And on a 375 px screen the stepper is shown vertically.
+
+**v0.4 (2026-12-5) — iteration 2 "Scrapbook Collage" (v2.0):** after teacher/TA feedback that the site must follow one consistent theme, the same repository was evolved (not restarted) with new requirements:
+- **NFR-10 Visual consistency:** one original visual theme on every section, without third-party characters or artwork (a film theme, Inside Out, was rejected as Disney/Pixar IP).
+- **FR-13 Work experience:** photographer's assistant at Vypusk.kz (March–June 2026); model for nora.sttore with photos and short videos (store permission obtained), videos pausable (WCAG 2.2.2).
+- **FR-14 Skills & certifications:** tools and methods; Cisco Networking Academy certificates and module achievements as text with dates (no logos).
+- **FR-15 Personal collage:** bookshelf where each book opens like a real cover to show the author and a note («Ұшқан ұя» by Bauyrzhan Momyshuly, Elif Shafak, Kazakh authors), playlist as records sliding out of their sleeves and spinning, linking to Spotify (no audio hosted), drawings, riding and Binom School photos, stickers cut from own photos.

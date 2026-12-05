@@ -91,3 +91,13 @@ Google Fonts (Playfair Display, Inter — SIL OFL 1.1); Web3Forms API (third-par
 - docs/diagrams/sequence-language-switch.mmd: sequence diagram
 - docs/diagrams/sequence-contact-form.mmd: sequence diagram
 - docs/diagrams/component-diagram.mmd: component diagram
+
+## 9. Iteration 2 — "Scrapbook Collage" (v2.0, 2026-12-5)
+- **New structure:** hero collage → about (note + polaroids) → journey (+ school photos) → education + skills & certifications → experience (phone-frame videos) → projects + achievements → creative (drawings, riding, playlist records, bookshelf) → plans → contact.
+- **Theme:** pink and sage paper bands with wavy edges, taped polaroids, grid-paper notes with a clip, hand-drawn arrows/labels, stickers from the author's own photos (CSS drop-shadow outline). References were mood inspiration only.
+- **Engineering:** optional media hides itself if missing; videos load lazily (preload none, poster), play only when visible and never under prefers-reduced-motion, with a pause button; a media script strips EXIF/GPS and resizes photos, compresses videos.
+
+| ID | Decision | Alternatives | Trade-off |
+|---|---|---|---|
+| DD-06 | Original "Scrapbook Collage" theme from the author's own life | Inside Out theme; copying a reference design; generic style | + consistent, personal, copyright-safe · − heavier media, needs lazy loading and compression |
+| DD-07 | Evolve the same repository to v2.0 | Delete and restart | + keeps the evidence trail and tags · − old screenshots labelled "before" |
