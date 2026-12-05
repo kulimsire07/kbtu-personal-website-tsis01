@@ -95,7 +95,7 @@ test('AT-10 · links: every required local file referenced by HTML exists (optio
   const missingOptional = [];
   for (const tag of tags) {
     for (const [, attr, ref] of tag.matchAll(/\s(src|href|poster)="(?!https?:|#|data:|mailto:)([^"]+)"/g)) {
-      if (existsSync(join(SITE, ref))) continue;
+      if (existsSync(join(SITE, ref.split("?")[0]))) continue;
       if (/\sdata-optional/.test(tag)) { missingOptional.push(ref); continue; }
       assert.fail(`missing file: ${ref} (${attr})`);
     }
