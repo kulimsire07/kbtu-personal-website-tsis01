@@ -56,7 +56,7 @@
     <tr><td>Final commit identifier</td><td><code>{{FINAL_COMMIT}}</code></td></tr>
     <tr><td>Commits in repository</td><td>{{COMMIT_COUNT}}</td></tr>
     <tr><td>Vibe-coding platform</td><td><strong>Bolt.new</strong> (free plan, no subscription purchased)</td></tr>
-    <tr><td>Other AI tools</td><td>Claude (claude.ai, Claude Opus 5.5) · Gemini (read-only code review)</td></tr>
+    <tr><td>Other AI tools</td><td>Claude (claude.ai, Claude Opus 5.5) · Gemini (read-only code review; help running manual tests)</td></tr>
     <tr><td>Hosting</td><td>InfinityFree free subdomain, static files in <code>htdocs/</code></td></tr>
     <tr><td>Launch date</td><td>2026-12-04</td></tr>
     <tr><td>Report generated</td><td>{{BUILD_DATE}}</td></tr>
@@ -320,7 +320,7 @@
   <tr><td>D-04</td><td><b>Fabricated claim</b> about Atyrau and drawing</td><td>Replaced with verified text only</td></tr>
   <tr><td>D-05</td><td>"2024–PRESENT", "NEXT" untranslated in RU</td><td>All labels moved into <code>locales/*.json</code>; AT-01/AT-03 guard against regressions</td></tr>
 </table>
-<p>Unused code, placeholder text, unnecessary packages and secrets were removed: the v1.0.0 release contained only 15 static files; v2.0.0 contains 35 (adding the author's photos, two short compressed videos with posters, stickers and small decorative SVGs) (HTML, CSS, 3 JS modules, 3 JSON dictionaries, 4 photos, 2 SVG icons, favicon, <code>.htaccess</code>); Vite stays only in the archived prototype; no API keys other than the public Web3Forms client key; no lorem ipsum.</p>
+<p>Unused code, placeholder text, unnecessary packages and secrets were removed: the v1.0.0 release contained only 15 static files (HTML, CSS, 3 JS modules, 3 JSON dictionaries, 4 photos, 2 SVG icons, favicon, <code>.htaccess</code>); v2.0.0 contains 35, adding the author's photos, two short compressed videos with posters, stickers and small decorative SVGs; Vite stays only in the archived prototype; no API keys other than the public Web3Forms client key; no lorem ipsum.</p>
 <h3>5.3 Code quality and separation of concerns</h3>
 <p>Semantic HTML (header / nav / main / section / footer, one h1, labelled form fields, figure/figcaption); maintainable CSS (tokens, BEM-like class names, mobile-first breakpoints, reduced-motion and forced-colours handling); ES6 modules with pure, testable functions (<code>resolveLang</code>, <code>format</code>, <code>validate</code>) exported for unit tests; all visible text in JSON dictionaries, so content is separated from presentation. <code>README.md</code> documents structure, commands and deployment; <code>AGENTS.md</code> documents scope, commands, conventions, hard privacy rules and acceptance criteria for AI agents.</p>
 <div class="two">
@@ -466,7 +466,7 @@
   <tr><td>Release</td><td><code>v1.0.0</code> (launch, 2026-12-04) and <code>{{RELEASE_TAG}}</code> → <code>{{RELEASE_COMMIT}}</code> (Scrapbook Collage theme)</td></tr>
   <tr><td>Final commit</td><td><code>{{FINAL_COMMIT}}</code></td></tr>
   <tr><td>Launch date</td><td>2026-12-04</td></tr>
-  <tr><td>Hosted checks</td><td>All 16 page requests 200 (HTML, CSS, 3 JS, photos, icons, fonts, dictionary); every language; navigation; lightbox; live form e-mail received; mobile layout on a real phone; Lighthouse Accessibility/Best Practices 100</td></tr>
+  <tr><td>Hosted checks</td><td>v1.0.0: all 16 page requests 200 (HTML, CSS, 3 JS, photos, icons, fonts, dictionary); every language; navigation; lightbox; live form e-mail received; mobile layout on a real phone; Lighthouse Accessibility/Best Practices 100. v2.0.0: full re-upload, remote listing checked (D-13), live site opened in all three languages (Fig. T8-5)</td></tr>
 </table>
 <div class="two">
   {{FIG:04-live-network-all-200.png|Fig. T8-1 Live site: every asset 200 over HTTPS}}

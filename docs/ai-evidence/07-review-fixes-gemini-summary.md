@@ -1,4 +1,4 @@
- # Exchange 06 — Debugging / applying review fixes
+# Exchange 07 (supplementary, summary) — Applying review fixes
 Tool / model: Gemini · Date: 2026-12-04
 Stage: Debugging (CR-01, CR-03, CR-05 fixes; review decisions)
 
