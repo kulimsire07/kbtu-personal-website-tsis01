@@ -55,7 +55,7 @@ function writeStored(lang) {
 
 async function loadDictionary(lang) {
   if (cache.has(lang)) return cache.get(lang);
-  const response = await fetch(`locales/${lang}.json`, { headers: { Accept: 'application/json' } });
+  const response = await fetch(`locales/${lang}.json`, { headers: { Accept: 'application/json' }, cache: 'no-cache' });
   if (!response.ok) throw new Error(`Cannot load locales/${lang}.json (HTTP ${response.status})`);
   const data = await response.json();
   if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error(`Invalid dictionary: ${lang}`);

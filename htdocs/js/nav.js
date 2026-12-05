@@ -6,7 +6,7 @@
  * handling of optional media that is not uploaded (stickers, videos),
  * and books that open like a real cover (FR-15).
  */
-import { t, onLanguageChange } from './i18n.js';
+import { t, onLanguageChange } from './i18n.js?v=2.0.1';
 
 const root = document.documentElement;
 root.classList.add('js');

@@ -4,7 +4,7 @@
  * The access key below is a PUBLIC client key by design: it can only deliver
  * messages to the site owner's inbox and grants no account access.
  */
-import { t, onLanguageChange } from './i18n.js';
+import { t, onLanguageChange } from './i18n.js?v=2.0.1';
 
 const ENDPOINT = 'https://api.web3forms.com/submit';
 const ACCESS_KEY = '97196a4a-5c00-4320-b979-cb99554bfa1e';

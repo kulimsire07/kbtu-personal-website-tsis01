@@ -27,7 +27,7 @@
   --success: #166534;
   --error: #B91C1C;
 
-  --font-display: "Rubik", "Inter", system-ui, sans-serif;
+  --font-display: "Lora", Georgia, "Times New Roman", serif;
   --font-hand: "Caveat", "Comic Sans MS", cursive;
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 
@@ -116,14 +116,14 @@ html.no-scroll { overflow: hidden; }
 /* ---------- 7. Stickers (author's own cut-out photos, white outline) ---------- */
 .sticker { position: absolute; z-index: 3; width: clamp(90px, 14vw, 170px); height: auto; filter: var(--sticker-outline); pointer-events: none; }
 .sticker--hero { right: -6px; bottom: -18px; transform: rotate(8deg); }
-.sticker--about { right: 4%; top: -28px; transform: rotate(-10deg); }
-.sticker--books { right: 0; top: -46px; transform: rotate(12deg); width: clamp(80px, 12vw, 140px); }
+.sticker--about { left: 0; bottom: -44px; transform: rotate(-10deg); width: clamp(80px, 11vw, 130px); }
+.sticker--books { left: -14px; bottom: -40px; transform: rotate(-8deg); width: clamp(70px, 10vw, 120px); }
 .sticker--contact { right: 0; bottom: -40px; transform: rotate(-8deg); width: clamp(80px, 12vw, 130px); }
 
 /* ---------- 8. Hero: collage cover ---------- */
 .hero { display: grid; gap: 2.5rem; align-items: center; padding-block: 2.5rem 4rem; }
 .hero__tag { display: inline-block; font-family: var(--font-hand); font-size: 1.5rem; font-weight: 700; line-height: 1.2; color: var(--raspberry-dark); background: var(--pink); padding: .15rem .8rem; border-radius: 6px; transform: rotate(-3deg); margin-bottom: .9rem; box-shadow: 0 6px 14px -10px rgba(120, 40, 70, .7); }
-.hero__title { font-size: clamp(2.8rem, 10vw, 5.6rem); font-weight: 800; color: var(--sage); letter-spacing: -.035em; line-height: .95; }
+.hero__title { font-size: clamp(2.8rem, 10vw, 5.6rem); font-weight: 800; color: var(--sage); letter-spacing: -.01em; line-height: 1; }
 .hero__lead { margin-top: 1.1rem; max-width: 30rem; font-size: 1.15rem; color: var(--muted); }
 .hero__actions { display: flex; flex-wrap: wrap; gap: .9rem; margin-top: 2rem; }
 .hero__collage { position: relative; justify-self: center; width: min(100% - 40px, 400px); padding: 2.5rem 0 1.5rem; }
@@ -452,3 +452,7 @@ html.no-scroll { overflow: hidden; }
 .book__art--2 { background: linear-gradient(160deg, #8E1B3A, #5C0F25); }
 .book__art--3 { background: linear-gradient(160deg, #C9862B, #8F5A12); }
 .book__art--4 { background: linear-gradient(160deg, #6E8B4E, #3F5A27); color: #FDE7EE; }
+
+/* v2.0.1 */
+@media (min-width: 960px) { .sticker--about { left: -18%; bottom: -30px; } }
+h2 { letter-spacing: -.005em; }
