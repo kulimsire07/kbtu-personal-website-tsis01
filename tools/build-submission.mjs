@@ -82,6 +82,12 @@ const EX = [
     problems: 'The requested film theme would use Disney/Pixar IP (copyright, T2); a tilted-card style conflicted with the reveal transform; after the update the browser showed the old design from cache (D-11); placeholder book texts, heading font and sticker positions (D-12); FTP 553 on four files (D-13).',
     changes: 'Film theme rejected with reason; same repository evolved to v2.0 instead of restarting; optional media handled gracefully; versioned CSS/JS URLs and revalidating headers; Lora headings; drawn book covers; broken remote files deleted and re-uploaded.',
     verify: 'Server log (D-11), remote FTP listing (D-13); node --test 16/16; W3C HTML 0 errors / 0 warnings, CSS 0 errors; Lighthouse local 92/100/100/100; desktop/mobile screenshots; live re-deployment; tag v2.0.0.' },
+  { id: '09', stage: 'Debugging (deployment v2.0, FTP 553)', tool: 'Claude (claude.ai) · Claude Opus 5.5', date: '2026-12-05',
+    prompt: 'Upload log with FTP 553 on four files; paced retry output; remote directory listing.',
+    used: 'Remote listing as diagnostic, DELE of broken files, paced re-upload, password rotation.',
+    problems: 'First hypothesis (temporary refusal, too many requests) was disproved by the retry.',
+    changes: 'Broken remote copies (permissions ----------, 0 B) deleted and re-uploaded (D-13).',
+    verify: 'Remote listing after the fix: -rw-r--r-- and full sizes; live site shows all assets.' },
   { id: '07', stage: 'Supplementary: applying review fixes', tool: 'Gemini', date: '2026-12-04',
     prompt: 'Apply accepted/corrected review fixes and record decisions (summary; original chat not preserved verbatim).',
     used: 'Three code edits (CR-01, CR-03, CR-05) and docs/08-review-decisions.md.',
@@ -142,7 +148,7 @@ th,td{border:1px solid #E0D8CC;padding:3pt 5pt;vertical-align:top;text-align:lef
 .small{font-size:8.5pt;color:#52525B}.warn{color:#B45309;font-weight:600}.rec td:first-child{width:auto;color:#18181B}</style></head><body>
 <h1>03_AI_Evidence</h1><p>Software Engineering — TSIS #01 — Tursynkul Eleonora (${esc(ID)})<br>Vibe-coding platform: <b>Bolt.new</b> (free plan) · other tools: Claude (Claude Opus 5.5), Gemini<br>Repository: github.com/kulimsire07/kbtu-personal-website-tsis01 · final commit <code>${FINAL_SHORT}</code></p>
 <h2 style="margin-top:14pt">AI-use record (overview)</h2><div class="rec">${aiTable()}</div>
-<p class="small">Exchanges 01–05 (planning, implementation, refactoring, testing, review) contain the exact prompts and complete responses. Exchanges 06 (debugging) and 08 (theme redesign) were long multi-turn conversations in Russian and are given as clearly marked summaries; Exchange 07 is supplementary and also marked as a summary because the original chat was not preserved verbatim.</p>
+<p class="small">Exchanges 01–05 and 09 (planning, implementation, refactoring, testing, review, debugging) contain the exact prompts and complete responses. Exchanges 06 (debugging) and 08 (theme redesign) were long multi-turn conversations in Russian and are given as clearly marked summaries; Exchange 07 is supplementary and also marked as a summary because the original chat was not preserved verbatim.</p>
 ${sections}</body></html>`;
 writeFileSync(join(OUT, '03_AI_Evidence.html'), evidence);
 

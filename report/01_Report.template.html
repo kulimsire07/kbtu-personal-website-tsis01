@@ -91,6 +91,19 @@
   <tr><td>Student can explain code, architecture, AI decisions, security and limitations</td><td class="pass">Prepared</td><td>§4–§9; known limitations in §9.3</td></tr>
 </table>
 
+<h3>1.1 Required website content → where it is on the site</h3>
+<table>
+  <tr><th style="width:42%">Required content (brief)</th><th>Section on the site</th></tr>
+  <tr><td>Home page with a short introduction and a clear language selector</td><td><code>#top</code> hero + ҚАЗ / РУС / ENG in the sticky header</td></tr>
+  <tr><td>Education: KBTU, major, previous high school</td><td><code>#journey</code> (Atyrau → Binom School → KBTU) and <code>#education</code></td></tr>
+  <tr><td>Completed subjects with accurate descriptions</td><td><code>#subjects</code> (four subjects)</td></tr>
+  <tr><td>Hobbies, achievements and extracurricular activities</td><td><code>#creative</code> (drawing, riding, books, playlist), <code>#achievements</code>, <code>#experience</code> "Work experience &amp; extracurricular activities" (Vypusk.kz, nora.sttore), <code>#skills</code> (Cisco NetAcad courses taken outside the curriculum)</td></tr>
+  <tr><td>Projects or evidence of skills, links only when safe</td><td><code>#projects</code> (Koktem Park Hotel with public repository link; RentLook without a link), <code>#skills</code></td></tr>
+  <tr><td>Future study or career plans</td><td><code>#plans</code> and the last Journey stage (Master's degree)</td></tr>
+  <tr><td>Contact or professional links and a short privacy statement</td><td><code>#contact</code> (form, LinkedIn, GitHub) and the footer privacy statement</td></tr>
+  <tr><td>Accessible navigation, meaningful titles, alternative text, responsive layout</td><td>NFR-01, NFR-02; AT-05…AT-07; TC-10…TC-12</td></tr>
+</table>
+
 <!-- ============ 2. T1 ============ -->
 <h2>2. T1 — Requirements baseline &amp; Agile plan</h2>
 <p class="small">Source: <code>docs/01-requirements.md</code> (baseline v0.1 committed on 2026-12-03 before code generation; v0.2 change log after Iteration 1).</p>
@@ -181,8 +194,11 @@
   <tr><td>PBI-10</td><td>Deploy to InfinityFree HTTPS + <code>.htaccess</code></td><td>Must</td><td>3</td><td>FR-10, NFR-05, AC-11</td></tr>
   <tr><td>PBI-11</td><td>Lightbox, progress bar, scroll reveal</td><td>Should</td><td>2</td><td>FR-07, FR-11</td></tr>
   <tr><td>PBI-12</td><td>Release tag, report, demo</td><td>Must</td><td>3</td><td>T8</td></tr>
+  <tr><td>PBI-13</td><td>One original theme after teacher feedback (CF-01)</td><td>Must</td><td>4</td><td>NFR-10, DD-06</td></tr>
+  <tr><td>PBI-14</td><td>Experience, skills &amp; certifications, bookshelf, playlist</td><td>Should</td><td>4</td><td>FR-13…FR-15</td></tr>
+  <tr><td>PBI-15</td><td>Re-check, re-deploy, release v2</td><td>Must</td><td>4</td><td>T6, T8</td></tr>
 </table>
-<p><b>Iteration 1 — Prototype (Dec 3–4):</b> PBI-01…05, working trilingual local version. <b>Iteration 2 — Quality (Dec 4):</b> PBI-06…09, 11, tested, reviewed and accessible. <b>Iteration 3 — Launch (Dec 4–5):</b> PBI-10, 12, public HTTPS release and evidence.</p>
+<p><b>Iteration 1 — Prototype (Dec 3–4):</b> PBI-01…05, working trilingual local version. <b>Iteration 2 — Quality (Dec 4):</b> PBI-06…09, 11, tested, reviewed and accessible. <b>Iteration 3 — Launch (Dec 4–5):</b> PBI-10, 12, public HTTPS release and evidence. <b>Iteration 4 — Redesign (Dec 5–6):</b> PBI-13…15, one original theme, new content, re-check and release v2.</p>
 <div class="note"><b>Requirements change log.</b> v0.1 (2026-12-03): baseline before code generation. v0.2 (2026-12-04): FR-12 added (achievements were required but missing); FR-03 changed to an interactive stepper and US-09/AC-13 added (Bolt v1 produced a static list, D-03); NFR-04 clarified (EXIF/GPS removal). v0.3 ({{THEME_DATE}}): <b>NFR-10 added</b> after teacher feedback — the whole site follows one consistent, original visual theme. Changes after each checkpoint: §10.</div>
 
 <!-- ============ 3. T2 ============ -->
@@ -196,6 +212,8 @@
   <tr><td><code>assets/profile.jpg</code> graduation portrait</td><td>alt ✓✓✓</td><td>Personal photo taken by a classmate</td><td>Subject: the author</td><td>Classmate consented to portfolio publication; no third parties visible</td></tr>
   <tr><td><code>assets/art1.jpg</code> pencil still life; <code>art2.jpg</code> watercolour studies</td><td>alt ✓✓✓</td><td>Original artwork</td><td>Eleonora Tursynkul</td><td>Own work, all rights reserved</td></tr>
   <tr><td><code>assets/horse.jpg</code> horseback riding</td><td>alt ✓✓✓</td><td>Personal photo</td><td>Subject: the author</td><td>No third parties visible</td></tr>
+  <tr><td>Cisco NetAcad course certificates and module achievements</td><td>✓✓✓</td><td>Author's own NetAcad account</td><td>Eleonora Tursynkul</td><td>Listed as text (name, type, date); no certificate scans or Cisco logos</td></tr>
+  <tr><td>Playlist (Sheila, Louane) and bookshelf (Momyshuly, Shafak)</td><td>✓✓✓</td><td>Author's own taste</td><td>Artists / authors</td><td>Only names and titles; links to Spotify search; no audio, no cover art (covers drawn in CSS)</td></tr>
   <tr><td>Fonts Inter, Lora, Caveat (v1.0 used Playfair Display and PT Serif)</td><td>—</td><td>Google Fonts</td><td>Font authors</td><td>SIL Open Font License 1.1</td></tr>
   <tr><td>Icons (favicon, zoom, GitHub/LinkedIn marks)</td><td>—</td><td>Own inline/SVG files; brand marks used only to link own profiles</td><td>Author / brand owners</td><td>Own work; brand guidelines</td></tr>
   <tr><td>Koktem Park Hotel repository link</td><td>✓✓✓</td><td>github.com/A1uaa/Hotel-Booking-System</td><td>Team project</td><td>Public repository</td></tr>
@@ -277,6 +295,7 @@
 │ [contact form]      │
 └─────────────────────┘</pre>
 </div>
+<p class="small">The wireframes show the approved v1 baseline layout. The v2 sections follow the same single-page structure (see the sitemap above and Fig. T3-4).</p>
 <h3>4.3 Architecture, navigation, language switching and storage</h3>
 <p>Static client-side site with no backend and no build step. <b>index.html</b> holds semantic landmarks and a <code>data-i18n</code> key on every text node (English inline as no-JS fallback). <b>css/styles.css</b> defines design tokens as custom properties, mobile-first layout and reduced-motion rules. <b>js/i18n.js</b> resolves the language (<code>?lang=</code> → <code>localStorage</code> → browser language → <code>en</code>), fetches <code>locales/{lang}.json</code>, writes text with <code>textContent</code> and an attribute allow-list (<code>alt, aria-label, placeholder, content, title</code>), updates <code>&lt;html lang&gt;</code>, title and description, stores the choice and calls <code>history.replaceState</code>, so the page never reloads and the scroll position is kept. <b>js/nav.js</b> provides the mobile menu, active-section highlight, progress bar, IntersectionObserver reveal, the Journey stepper (ARIA tabs) and the lightbox (focus management, Escape, <code>inert</code> background). <b>js/contact.js</b> validates input, checks the honeypot and posts JSON to Web3Forms with a timeout and an offline fallback. <b>.htaccess</b> forces HTTPS and sends security headers. <b>Storage:</b> exactly one <code>localStorage</code> key (<code>lang</code>); no cookies set by the site; no server-side storage.</p>
 <div class="two">
@@ -421,6 +440,7 @@
   <tr><td>D-11</td><td>Author (local server log)</td><td>Medium</td><td>After the v2 update the browser reused old CSS/JS from cache (no request for <code>styles.css</code> in the log); the host cached CSS/JS for 7 days, so returning visitors would see the old design</td><td>Versioned URLs (<code>?v=…</code>); CSS/JS/JSON revalidated on every visit; AT-10 ignores query strings</td></tr>
   <tr><td>D-12</td><td>Author (screenshot review)</td><td>Low</td><td>Book covers showed "Author/Title" placeholders and broken-image icons; heading font off-theme; stickers covered photos</td><td>Locales fetched with <code>cache: 'no-cache'</code>; absent images removed (no 404s); headings → Lora; stickers moved; real book titles</td></tr>
   <tr><td>D-13</td><td>FTP upload log + server listing</td><td>Medium</td><td>Four assets always failed with FTP 553; the remote listing showed leftovers of interrupted FTPS uploads with permissions <code>----------</code> and 0 B (one cut at 32 768 B)</td><td>Broken remote files deleted (<code>DELE</code>) and re-uploaded; listing confirmed <code>-rw-r--r--</code> and full sizes</td></tr>
+  <tr><td>D-14</td><td>Author (final check against the brief)</td><td>Low</td><td>"Extracurricular activities" (required content) was present but not named on the site</td><td>Section renamed in KK/RU/EN; required-content map added (§1.1); release v2.0.1</td></tr>
   <tr><td>CR-01/03/05</td><td>Agentic review</td><td>Low–Medium</td><td>See §8.3</td><td>Fixed</td></tr>
 </table>
 
